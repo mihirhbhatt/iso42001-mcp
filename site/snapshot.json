@@ -1,0 +1,5992 @@
+{
+ "org": {
+  "name": "Northwind Talent Inc. (fictitious)",
+  "jurisdictions": [
+   "Canada (Ontario)",
+   "European Union"
+  ],
+  "scope": "Development, provision and use of AI systems for recruitment software and internal operations at Northwind Talent Inc., Toronto, including the cloud services that host them.",
+  "ai_roles": [
+   "provider",
+   "developer",
+   "user"
+  ],
+  "context_issues": [
+   "Customers ask for proof of fairness in hiring tools",
+   "EU customers bring EU AI Act obligations for recruitment AI",
+   "Heavy reliance on one LLM vendor",
+   "Small ML team"
+  ],
+  "interested_parties": [
+   {
+    "party": "Job applicants",
+    "needs": "Fair treatment, privacy, an explanation and a way to object"
+   },
+   {
+    "party": "Employer customers",
+    "needs": "Accurate, lawful tools with clear documentation"
+   },
+   {
+    "party": "Regulators",
+    "needs": "Lawful processing and transparency"
+   },
+   {
+    "party": "Employees",
+    "needs": "Clear rules and a safe way to raise concerns"
+   }
+  ],
+  "top_management": "Priya Nair, CEO",
+  "aims_manager": "Daniel Okafor, AI Governance Lead",
+  "other_roles": [
+   {
+    "role": "Head of ML",
+    "person": "Sofia Marin"
+   },
+   {
+    "role": "Privacy Officer",
+    "person": "Hannah Weiss"
+   }
+  ],
+  "updated_at": "2026-12-23T17:23:51.866Z"
+ },
+ "systems": [
+  {
+   "system": {
+    "id": "SYS-001",
+    "name": "RankRight",
+    "description": "Scores and ranks CVs against a job description for employer customers.",
+    "intended_use": "Help recruiters decide which applications to read first. Every application stays visible to the recruiter.",
+    "foreseeable_misuse": "Rejecting applicants automatically below a score, or using it for jobs or countries it was not validated for.",
+    "org_roles": [
+     "provider",
+     "developer"
+    ],
+    "lifecycle_stage": "operation",
+    "owner": "Sofia Marin, Head of ML",
+    "supplier": null,
+    "model_type": "Fine-tuned text embedding model with gradient boosted ranking",
+    "automation_level": "recommends",
+    "human_oversight": "A recruiter reviews all applications. Scores are shown with the main factors.",
+    "uses_personal_data": true,
+    "affected_parties": "Job applicants, recruiters",
+    "jurisdictions": [
+     "Canada (Ontario)",
+     "European Union"
+    ],
+    "eu_ai_act_class": "high_risk_annex_iii",
+    "significant_change_at": null,
+    "significant_change_note": null,
+    "created_at": "2026-12-23T17:23:51.880Z",
+    "updated_at": "2026-12-23T17:23:51.880Z"
+   },
+   "impact_assessment": {
+    "state": "current",
+    "id": "IA-001"
+   },
+   "resources": [
+    {
+     "id": "RES-003",
+     "system_id": "SYS-001",
+     "type": "computing",
+     "name": "Cloud GPU cluster",
+     "description": "Training and inference, Canadian region",
+     "origin": null,
+     "owner": "Sofia Marin, Head of ML",
+     "licence_or_legal_basis": null,
+     "contains_personal_data": null,
+     "quality_notes": null,
+     "retention": null,
+     "created_at": "2026-12-23T17:23:51.893Z",
+     "updated_at": "2026-12-23T17:23:51.893Z"
+    },
+    {
+     "id": "RES-001",
+     "system_id": "SYS-001",
+     "type": "data",
+     "name": "Historic applications 2021–2025",
+     "description": "De-identified CVs with recruiter shortlisting outcomes",
+     "origin": "Three customers, under contract",
+     "owner": "Sofia Marin, Head of ML",
+     "licence_or_legal_basis": "Customer agreements with a de-identification clause",
+     "contains_personal_data": true,
+     "quality_notes": "Workers over 50 are under-represented; mostly English CVs",
+     "retention": "36 months",
+     "created_at": "2026-12-23T17:23:51.887Z",
+     "updated_at": "2026-12-23T17:23:51.887Z"
+    },
+    {
+     "id": "RES-004",
+     "system_id": "SYS-001",
+     "type": "human",
+     "name": "ML team",
+     "description": "Two ML engineers and one data analyst",
+     "origin": null,
+     "owner": "Sofia Marin, Head of ML",
+     "licence_or_legal_basis": null,
+     "contains_personal_data": null,
+     "quality_notes": null,
+     "retention": null,
+     "created_at": "2026-12-23T17:23:51.895Z",
+     "updated_at": "2026-12-23T17:23:51.895Z"
+    },
+    {
+     "id": "RES-002",
+     "system_id": "SYS-001",
+     "type": "tooling",
+     "name": "Embedding model v3",
+     "description": "Open-weight base model, fine-tuned in house",
+     "origin": "Public model hub",
+     "owner": "Sofia Marin, Head of ML",
+     "licence_or_legal_basis": null,
+     "contains_personal_data": null,
+     "quality_notes": null,
+     "retention": null,
+     "created_at": "2026-12-23T17:23:51.891Z",
+     "updated_at": "2026-12-23T17:23:51.891Z"
+    }
+   ],
+   "impact_assessments": [
+    {
+     "id": "IA-001",
+     "system_id": "SYS-001",
+     "trigger": "planned_review",
+     "assessor": "Sofia Marin, Head of ML",
+     "context": "Used by employers in Canada and the EU to order applications. Applicants usually do not choose to be ranked and may not know about it.",
+     "status": "approved",
+     "conclusion": "proceed_with_conditions",
+     "conditions": "Block automatic rejection before the next EU release.",
+     "approved_by": "Priya Nair, CEO",
+     "approved_at": "2026-12-23T17:23:51.910Z",
+     "next_review_date": "2027-12-23",
+     "created_at": "2026-12-23T17:23:51.899Z",
+     "updated_at": "2026-12-23T17:23:51.910Z"
+    }
+   ],
+   "risks": [
+    {
+     "id": "RISK-001",
+     "title": "Lower scores for older applicants",
+     "description": "Skewed training data leads to systematically lower ranking of applicants over 50.",
+     "system_id": "SYS-001",
+     "impact_id": "IMP-003",
+     "risk_source": "C.3.4",
+     "affected_objectives": [
+      "C.2.5",
+      "C.2.3"
+     ],
+     "likelihood": 3,
+     "severity_organization": 4,
+     "severity_individuals": 5,
+     "severity_society": 3,
+     "residual_likelihood": null,
+     "residual_severity": null,
+     "owner": "Sofia Marin, Head of ML",
+     "status": "open",
+     "closure_reason": null,
+     "accepted_by": null,
+     "accepted_at": null,
+     "accepted_score": null,
+     "acceptance_rationale": null,
+     "assessed_at": "2026-12-23T17:23:51.913Z",
+     "created_at": "2026-12-23T17:23:51.913Z",
+     "updated_at": "2026-12-23T17:23:51.913Z",
+     "inherent_score": 15,
+     "inherent_level": "high",
+     "residual_score": null,
+     "residual_level": null,
+     "current_score": 15,
+     "current_level": "high",
+     "within_appetite": false
+    },
+    {
+     "id": "RISK-002",
+     "title": "Customers reject automatically by score",
+     "description": "Customers use the score as a cut-off without human review.",
+     "system_id": "SYS-001",
+     "impact_id": "IMP-004",
+     "risk_source": "C.3.3",
+     "affected_objectives": [
+      "C.2.1",
+      "C.2.5"
+     ],
+     "likelihood": 3,
+     "severity_organization": 4,
+     "severity_individuals": 5,
+     "severity_society": 3,
+     "residual_likelihood": null,
+     "residual_severity": null,
+     "owner": "Sofia Marin, Head of ML",
+     "status": "open",
+     "closure_reason": null,
+     "accepted_by": null,
+     "accepted_at": null,
+     "accepted_score": null,
+     "acceptance_rationale": null,
+     "assessed_at": "2026-12-23T17:23:51.915Z",
+     "created_at": "2026-12-23T17:23:51.915Z",
+     "updated_at": "2026-12-23T17:23:51.915Z",
+     "inherent_score": 15,
+     "inherent_level": "high",
+     "residual_score": null,
+     "residual_level": null,
+     "current_score": 15,
+     "current_level": "high",
+     "within_appetite": false
+    },
+    {
+     "id": "RISK-003",
+     "title": "Ranking quality drifts unnoticed",
+     "description": "Job titles and CV styles change after training and nobody measures the effect.",
+     "system_id": "SYS-001",
+     "impact_id": null,
+     "risk_source": "C.3.6",
+     "affected_objectives": [
+      "C.2.8",
+      "C.2.6"
+     ],
+     "likelihood": 4,
+     "severity_organization": 3,
+     "severity_individuals": 3,
+     "severity_society": 1,
+     "residual_likelihood": null,
+     "residual_severity": null,
+     "owner": "Sofia Marin, Head of ML",
+     "status": "open",
+     "closure_reason": null,
+     "accepted_by": null,
+     "accepted_at": null,
+     "accepted_score": null,
+     "acceptance_rationale": null,
+     "assessed_at": "2026-12-23T17:23:51.917Z",
+     "created_at": "2026-12-23T17:23:51.917Z",
+     "updated_at": "2026-12-23T17:23:51.917Z",
+     "inherent_score": 12,
+     "inherent_level": "high",
+     "residual_score": null,
+     "residual_level": null,
+     "current_score": 12,
+     "current_level": "high",
+     "within_appetite": false
+    }
+   ],
+   "incidents": [
+    {
+     "id": "INC-001",
+     "kind": "external_report",
+     "system_id": "SYS-001",
+     "title": "Applicant asked why she was ranked low",
+     "description": "An applicant with a career break asked an employer customer for an explanation. The customer could not give one.",
+     "severity": "medium",
+     "occurred_on": "2026-12-23",
+     "reported_by": null,
+     "status": "open",
+     "root_cause": null,
+     "resolution": null,
+     "communication_decision": null,
+     "regulator_reporting": "undetermined",
+     "created_at": "2026-12-23T17:23:52.042Z",
+     "updated_at": "2026-12-23T17:23:52.042Z"
+    }
+   ]
+  },
+  {
+   "system": {
+    "id": "SYS-002",
+    "name": "Internal writing assistant",
+    "description": "Third-party LLM chat used by staff to draft and summarize text.",
+    "intended_use": "Drafting and summarizing internal documents. No customer or applicant data.",
+    "foreseeable_misuse": "Pasting applicant CVs into the tool, or sending unchecked drafts to customers.",
+    "org_roles": [
+     "user"
+    ],
+    "lifecycle_stage": "operation",
+    "owner": "Liam Chen, Support Director",
+    "supplier": "Example LLM vendor",
+    "model_type": "Third-party large language model",
+    "automation_level": "assists_human",
+    "human_oversight": "The author checks every output before use.",
+    "uses_personal_data": false,
+    "affected_parties": "Employees, readers of the documents",
+    "jurisdictions": [
+     "Canada (Ontario)"
+    ],
+    "eu_ai_act_class": "minimal_risk",
+    "significant_change_at": null,
+    "significant_change_note": null,
+    "created_at": "2026-12-23T17:23:51.883Z",
+    "updated_at": "2026-12-23T17:23:51.883Z"
+   },
+   "impact_assessment": {
+    "state": "missing"
+   },
+   "resources": [
+    {
+     "id": "RES-005",
+     "system_id": "SYS-002",
+     "type": "tooling",
+     "name": "Vendor chat, enterprise plan",
+     "description": "Hosted LLM; vendor states that inputs are not used for training",
+     "origin": "Example LLM vendor",
+     "owner": "Liam Chen, Support Director",
+     "licence_or_legal_basis": null,
+     "contains_personal_data": null,
+     "quality_notes": null,
+     "retention": null,
+     "created_at": "2026-12-23T17:23:51.897Z",
+     "updated_at": "2026-12-23T17:23:51.897Z"
+    }
+   ],
+   "impact_assessments": [],
+   "risks": [
+    {
+     "id": "RISK-004",
+     "title": "Applicant data pasted into the writing assistant",
+     "description": "Staff enter CV content into a tool that is not approved for personal data.",
+     "system_id": "SYS-002",
+     "impact_id": null,
+     "risk_source": "C.3.6",
+     "affected_objectives": [
+      "C.2.7",
+      "C.2.10"
+     ],
+     "likelihood": 3,
+     "severity_organization": 3,
+     "severity_individuals": 3,
+     "severity_society": 1,
+     "residual_likelihood": 1,
+     "residual_severity": 3,
+     "owner": "Liam Chen, Support Director",
+     "status": "accepted",
+     "closure_reason": null,
+     "accepted_by": "Priya Nair, CEO",
+     "accepted_at": "2026-12-23T17:23:51.948Z",
+     "accepted_score": 3,
+     "acceptance_rationale": "Controls tested and residual score is within the threshold.",
+     "assessed_at": "2026-12-23T17:23:51.943Z",
+     "created_at": "2026-12-23T17:23:51.919Z",
+     "updated_at": "2026-12-23T17:23:51.948Z",
+     "inherent_score": 9,
+     "inherent_level": "medium",
+     "residual_score": 3,
+     "residual_level": "low",
+     "current_score": 3,
+     "current_level": "low",
+     "within_appetite": true
+    }
+   ],
+   "incidents": []
+  }
+ ],
+ "assessments": [
+  {
+   "assessment": {
+    "id": "IA-001",
+    "system_id": "SYS-001",
+    "trigger": "planned_review",
+    "assessor": "Sofia Marin, Head of ML",
+    "context": "Used by employers in Canada and the EU to order applications. Applicants usually do not choose to be ranked and may not know about it.",
+    "status": "approved",
+    "conclusion": "proceed_with_conditions",
+    "conditions": "Block automatic rejection before the next EU release.",
+    "approved_by": "Priya Nair, CEO",
+    "approved_at": "2026-12-23T17:23:51.910Z",
+    "next_review_date": "2027-12-23",
+    "created_at": "2026-12-23T17:23:51.899Z",
+    "updated_at": "2026-12-23T17:23:51.910Z"
+   },
+   "impacts": [
+    {
+     "id": "IMP-001",
+     "assessment_id": "IA-001",
+     "stakeholder": "individuals",
+     "affected_party": "Applicants ranked low",
+     "dimension": "fairness",
+     "scenario": "intended_use",
+     "effect": "adverse",
+     "description": "A suitable person is read late or never because the CV format or wording is unusual.",
+     "likelihood": 4,
+     "severity": 4,
+     "mitigation": "Keep all applications visible; prompt recruiters to sample low-ranked CVs.",
+     "created_at": "2026-12-23T17:23:51.902Z"
+    },
+    {
+     "id": "IMP-002",
+     "assessment_id": "IA-001",
+     "stakeholder": "individuals",
+     "affected_party": "All applicants",
+     "dimension": "transparency",
+     "scenario": "intended_use",
+     "effect": "adverse",
+     "description": "Applicants do not know that a ranking tool is used and cannot question it.",
+     "likelihood": 4,
+     "severity": 3,
+     "mitigation": "Supply notice text and an objection route to customers.",
+     "created_at": "2026-12-23T17:23:51.902Z"
+    },
+    {
+     "id": "IMP-003",
+     "assessment_id": "IA-001",
+     "stakeholder": "groups",
+     "affected_party": "Applicants over 50 and people with career breaks",
+     "dimension": "fairness",
+     "scenario": "intended_use",
+     "effect": "adverse",
+     "description": "Under-representation in training data can lower their scores as a group.",
+     "likelihood": 3,
+     "severity": 5,
+     "mitigation": "Subgroup testing at each release, with a limit on selection rate differences.",
+     "created_at": "2026-12-23T17:23:51.903Z"
+    },
+    {
+     "id": "IMP-004",
+     "assessment_id": "IA-001",
+     "stakeholder": "groups",
+     "affected_party": "Applicants for jobs where it was not validated",
+     "dimension": "human_rights",
+     "scenario": "foreseeable_misuse",
+     "effect": "adverse",
+     "description": "An employer rejects everyone below a cut-off score without review.",
+     "likelihood": 3,
+     "severity": 5,
+     "mitigation": "Block automatic rejection in the product and forbid it in the contract.",
+     "created_at": "2026-12-23T17:23:51.903Z"
+    },
+    {
+     "id": "IMP-005",
+     "assessment_id": "IA-001",
+     "stakeholder": "society",
+     "affected_party": "Labour market",
+     "dimension": "economy",
+     "scenario": "intended_use",
+     "effect": "adverse",
+     "description": "Many employers using the same ranking could shut the same people out repeatedly.",
+     "likelihood": 2,
+     "severity": 4,
+     "mitigation": "Monitor selection patterns across customers each year.",
+     "created_at": "2026-12-23T17:23:51.903Z"
+    },
+    {
+     "id": "IMP-006",
+     "assessment_id": "IA-001",
+     "stakeholder": "individuals",
+     "affected_party": "Applicants",
+     "dimension": "economy",
+     "scenario": "intended_use",
+     "effect": "beneficial",
+     "description": "Faster replies when there are many applications.",
+     "likelihood": null,
+     "severity": null,
+     "mitigation": null,
+     "created_at": "2026-12-23T17:23:51.903Z"
+    }
+   ]
+  }
+ ],
+ "risks": [
+  {
+   "risk": {
+    "id": "RISK-001",
+    "title": "Lower scores for older applicants",
+    "description": "Skewed training data leads to systematically lower ranking of applicants over 50.",
+    "system_id": "SYS-001",
+    "impact_id": "IMP-003",
+    "risk_source": "C.3.4",
+    "affected_objectives": [
+     "C.2.5",
+     "C.2.3"
+    ],
+    "likelihood": 3,
+    "severity_organization": 4,
+    "severity_individuals": 5,
+    "severity_society": 3,
+    "residual_likelihood": null,
+    "residual_severity": null,
+    "owner": "Sofia Marin, Head of ML",
+    "status": "open",
+    "closure_reason": null,
+    "accepted_by": null,
+    "accepted_at": null,
+    "accepted_score": null,
+    "acceptance_rationale": null,
+    "assessed_at": "2026-12-23T17:23:51.913Z",
+    "created_at": "2026-12-23T17:23:51.913Z",
+    "updated_at": "2026-12-23T17:23:51.913Z",
+    "inherent_score": 15,
+    "inherent_level": "high",
+    "residual_score": null,
+    "residual_level": null,
+    "current_score": 15,
+    "current_level": "high",
+    "within_appetite": false
+   },
+   "treatments": [
+    {
+     "id": "TRT-001",
+     "risk_id": "RISK-001",
+     "option": "mitigate",
+     "description": "Test each release by age group and career pattern; block release beyond the agreed difference",
+     "controls": [
+      "A.6.2.4",
+      "A.7.4",
+      "A.5.4"
+     ],
+     "owner": "Sofia Marin, Head of ML",
+     "due_date": "2027-01-23",
+     "status": "planned",
+     "effectiveness": null,
+     "effectiveness_notes": null,
+     "created_at": "2026-12-23T17:23:51.922Z",
+     "updated_at": "2026-12-23T17:23:51.922Z"
+    }
+   ],
+   "criteria": {
+    "low_max": 4,
+    "medium_max": 9,
+    "high_max": 16,
+    "acceptance_threshold": 6,
+    "likelihood_scale": [
+     "Rare",
+     "Unlikely",
+     "Possible",
+     "Likely",
+     "Almost certain"
+    ],
+    "severity_scale": [
+     "Negligible",
+     "Minor",
+     "Moderate",
+     "Major",
+     "Severe or irreversible"
+    ],
+    "approved_by": "Priya Nair, CEO"
+   }
+  },
+  {
+   "risk": {
+    "id": "RISK-002",
+    "title": "Customers reject automatically by score",
+    "description": "Customers use the score as a cut-off without human review.",
+    "system_id": "SYS-001",
+    "impact_id": "IMP-004",
+    "risk_source": "C.3.3",
+    "affected_objectives": [
+     "C.2.1",
+     "C.2.5"
+    ],
+    "likelihood": 3,
+    "severity_organization": 4,
+    "severity_individuals": 5,
+    "severity_society": 3,
+    "residual_likelihood": null,
+    "residual_severity": null,
+    "owner": "Sofia Marin, Head of ML",
+    "status": "open",
+    "closure_reason": null,
+    "accepted_by": null,
+    "accepted_at": null,
+    "accepted_score": null,
+    "acceptance_rationale": null,
+    "assessed_at": "2026-12-23T17:23:51.915Z",
+    "created_at": "2026-12-23T17:23:51.915Z",
+    "updated_at": "2026-12-23T17:23:51.915Z",
+    "inherent_score": 15,
+    "inherent_level": "high",
+    "residual_score": null,
+    "residual_level": null,
+    "current_score": 15,
+    "current_level": "high",
+    "within_appetite": false
+   },
+   "treatments": [
+    {
+     "id": "TRT-002",
+     "risk_id": "RISK-002",
+     "option": "mitigate",
+     "description": "Remove the cut-off option, change contract terms and add recruiter guidance",
+     "controls": [
+      "A.8.2",
+      "A.9.4",
+      "A.10.2",
+      "A.10.4"
+     ],
+     "owner": "Sofia Marin, Head of ML",
+     "due_date": "2027-02-23",
+     "status": "planned",
+     "effectiveness": null,
+     "effectiveness_notes": null,
+     "created_at": "2026-12-23T17:23:51.923Z",
+     "updated_at": "2026-12-23T17:23:51.923Z"
+    }
+   ],
+   "criteria": {
+    "low_max": 4,
+    "medium_max": 9,
+    "high_max": 16,
+    "acceptance_threshold": 6,
+    "likelihood_scale": [
+     "Rare",
+     "Unlikely",
+     "Possible",
+     "Likely",
+     "Almost certain"
+    ],
+    "severity_scale": [
+     "Negligible",
+     "Minor",
+     "Moderate",
+     "Major",
+     "Severe or irreversible"
+    ],
+    "approved_by": "Priya Nair, CEO"
+   }
+  },
+  {
+   "risk": {
+    "id": "RISK-003",
+    "title": "Ranking quality drifts unnoticed",
+    "description": "Job titles and CV styles change after training and nobody measures the effect.",
+    "system_id": "SYS-001",
+    "impact_id": null,
+    "risk_source": "C.3.6",
+    "affected_objectives": [
+     "C.2.8",
+     "C.2.6"
+    ],
+    "likelihood": 4,
+    "severity_organization": 3,
+    "severity_individuals": 3,
+    "severity_society": 1,
+    "residual_likelihood": null,
+    "residual_severity": null,
+    "owner": "Sofia Marin, Head of ML",
+    "status": "open",
+    "closure_reason": null,
+    "accepted_by": null,
+    "accepted_at": null,
+    "accepted_score": null,
+    "acceptance_rationale": null,
+    "assessed_at": "2026-12-23T17:23:51.917Z",
+    "created_at": "2026-12-23T17:23:51.917Z",
+    "updated_at": "2026-12-23T17:23:51.917Z",
+    "inherent_score": 12,
+    "inherent_level": "high",
+    "residual_score": null,
+    "residual_level": null,
+    "current_score": 12,
+    "current_level": "high",
+    "within_appetite": false
+   },
+   "treatments": [
+    {
+     "id": "TRT-003",
+     "risk_id": "RISK-003",
+     "option": "mitigate",
+     "description": "Monthly drift report with thresholds and an owner on call",
+     "controls": [
+      "A.6.2.6",
+      "A.6.2.8"
+     ],
+     "owner": "Sofia Marin, Head of ML",
+     "due_date": "2027-02-23",
+     "status": "planned",
+     "effectiveness": null,
+     "effectiveness_notes": null,
+     "created_at": "2026-12-23T17:23:51.925Z",
+     "updated_at": "2026-12-23T17:23:51.925Z"
+    }
+   ],
+   "criteria": {
+    "low_max": 4,
+    "medium_max": 9,
+    "high_max": 16,
+    "acceptance_threshold": 6,
+    "likelihood_scale": [
+     "Rare",
+     "Unlikely",
+     "Possible",
+     "Likely",
+     "Almost certain"
+    ],
+    "severity_scale": [
+     "Negligible",
+     "Minor",
+     "Moderate",
+     "Major",
+     "Severe or irreversible"
+    ],
+    "approved_by": "Priya Nair, CEO"
+   }
+  },
+  {
+   "risk": {
+    "id": "RISK-004",
+    "title": "Applicant data pasted into the writing assistant",
+    "description": "Staff enter CV content into a tool that is not approved for personal data.",
+    "system_id": "SYS-002",
+    "impact_id": null,
+    "risk_source": "C.3.6",
+    "affected_objectives": [
+     "C.2.7",
+     "C.2.10"
+    ],
+    "likelihood": 3,
+    "severity_organization": 3,
+    "severity_individuals": 3,
+    "severity_society": 1,
+    "residual_likelihood": 1,
+    "residual_severity": 3,
+    "owner": "Liam Chen, Support Director",
+    "status": "accepted",
+    "closure_reason": null,
+    "accepted_by": "Priya Nair, CEO",
+    "accepted_at": "2026-12-23T17:23:51.948Z",
+    "accepted_score": 3,
+    "acceptance_rationale": "Controls tested and residual score is within the threshold.",
+    "assessed_at": "2026-12-23T17:23:51.943Z",
+    "created_at": "2026-12-23T17:23:51.919Z",
+    "updated_at": "2026-12-23T17:23:51.948Z",
+    "inherent_score": 9,
+    "inherent_level": "medium",
+    "residual_score": 3,
+    "residual_level": "low",
+    "current_score": 3,
+    "current_level": "low",
+    "within_appetite": true
+   },
+   "treatments": [
+    {
+     "id": "TRT-004",
+     "risk_id": "RISK-004",
+     "option": "mitigate",
+     "description": "Acceptable use policy, training and data loss prevention rule",
+     "controls": [
+      "A.9.2",
+      "A.4.6",
+      "A.10.3"
+     ],
+     "owner": "Liam Chen, Support Director",
+     "due_date": "2027-01-23",
+     "status": "implemented",
+     "effectiveness": "effective",
+     "effectiveness_notes": "DLP test: 20 of 20 sample CVs blocked. 100% of staff completed training.",
+     "created_at": "2026-12-23T17:23:51.926Z",
+     "updated_at": "2026-12-23T17:23:51.937Z"
+    }
+   ],
+   "criteria": {
+    "low_max": 4,
+    "medium_max": 9,
+    "high_max": 16,
+    "acceptance_threshold": 6,
+    "likelihood_scale": [
+     "Rare",
+     "Unlikely",
+     "Possible",
+     "Likely",
+     "Almost certain"
+    ],
+    "severity_scale": [
+     "Negligible",
+     "Minor",
+     "Moderate",
+     "Major",
+     "Severe or irreversible"
+    ],
+    "approved_by": "Priya Nair, CEO"
+   }
+  }
+ ],
+ "gap": [
+  {
+   "requirement_id": "4.1",
+   "title": "Understanding the organization and its context",
+   "status": "implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "4.2",
+   "title": "Understanding the needs and expectations of interested parties",
+   "status": "implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "4.3",
+   "title": "Determining the scope of the AI management system",
+   "status": "implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "4.4",
+   "title": "AI management system",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "5.1",
+   "title": "Leadership and commitment",
+   "status": "implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "5.2",
+   "title": "AI policy",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "5.3",
+   "title": "Roles, responsibilities and authorities",
+   "status": "implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "6.1.1",
+   "title": "Actions to address risks and opportunities: general",
+   "status": "implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "6.1.2",
+   "title": "AI risk assessment",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "6.1.3",
+   "title": "AI risk treatment",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "6.1.4",
+   "title": "AI system impact assessment",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "6.2",
+   "title": "AI objectives and planning to achieve them",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "6.3",
+   "title": "Planning of changes",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "7.1",
+   "title": "Resources",
+   "status": "implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "7.2",
+   "title": "Competence",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "7.3",
+   "title": "Awareness",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "7.4",
+   "title": "Communication",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "7.5.1",
+   "title": "Documented information: general",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "7.5.2",
+   "title": "Creating and updating documented information",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "7.5.3",
+   "title": "Control of documented information",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "8.1",
+   "title": "Operational planning and control",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "8.2",
+   "title": "AI risk assessment (operation)",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "8.3",
+   "title": "AI risk treatment (operation)",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "8.4",
+   "title": "AI system impact assessment (operation)",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "9.1",
+   "title": "Monitoring, measurement, analysis and evaluation",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "9.2.1",
+   "title": "Internal audit: general",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "9.2.2",
+   "title": "Internal audit programme",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "9.3.1",
+   "title": "Management review: general",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "9.3.2",
+   "title": "Management review inputs",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "9.3.3",
+   "title": "Management review results",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "10.1",
+   "title": "Continual improvement",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "10.2",
+   "title": "Nonconformity and corrective action",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.2.2",
+   "title": "AI policy",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "A.2.3",
+   "title": "Alignment with other organizational policies",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.2.4",
+   "title": "Review of the AI policy",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.3.2",
+   "title": "AI roles and responsibilities",
+   "status": "implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.3.3",
+   "title": "Reporting of concerns",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.4.2",
+   "title": "Resource documentation",
+   "status": "implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.4.3",
+   "title": "Data resources",
+   "status": "implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.4.4",
+   "title": "Tooling resources",
+   "status": "implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.4.5",
+   "title": "System and computing resources",
+   "status": "implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.4.6",
+   "title": "Human resources",
+   "status": "implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.5.2",
+   "title": "AI system impact assessment process",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "A.5.3",
+   "title": "Documentation of AI system impact assessments",
+   "status": "implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.5.4",
+   "title": "Assessing AI system impact on individuals or groups of individuals",
+   "status": "implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.5.5",
+   "title": "Assessing societal impacts of AI systems",
+   "status": "implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.6.1.2",
+   "title": "Objectives for responsible development of AI system",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.6.1.3",
+   "title": "Processes for responsible AI system design and development",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "A.6.2.2",
+   "title": "AI system requirements and specification",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "A.6.2.3",
+   "title": "Documentation of AI system design and development",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "A.6.2.4",
+   "title": "AI system verification and validation",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "A.6.2.5",
+   "title": "AI system deployment",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.6.2.6",
+   "title": "AI system operation and monitoring",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.6.2.7",
+   "title": "AI system technical documentation",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.6.2.8",
+   "title": "AI system recording of event logs",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.7.2",
+   "title": "Data for development and enhancement of AI system",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "A.7.3",
+   "title": "Acquisition of data",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "A.7.4",
+   "title": "Quality of data for AI systems",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "A.7.5",
+   "title": "Data provenance",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.7.6",
+   "title": "Data preparation",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.8.2",
+   "title": "System documentation and information for users",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "A.8.3",
+   "title": "External reporting",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.8.4",
+   "title": "Communication of incidents",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.8.5",
+   "title": "Information for interested parties",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.9.2",
+   "title": "Processes for responsible use of AI systems",
+   "status": "implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.9.3",
+   "title": "Objectives for responsible use of AI system",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.9.4",
+   "title": "Intended use of the AI system",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.10.2",
+   "title": "Allocating responsibilities",
+   "status": "not_implemented",
+   "notes": null
+  },
+  {
+   "requirement_id": "A.10.3",
+   "title": "Suppliers",
+   "status": "partial",
+   "notes": "Done in practice, but not fully documented or not applied everywhere."
+  },
+  {
+   "requirement_id": "A.10.4",
+   "title": "Customers",
+   "status": "not_implemented",
+   "notes": null
+  }
+ ],
+ "soa": {
+  "soa": {
+   "id": "SOA-001",
+   "version": 1,
+   "assessment_id": "GAP-001",
+   "status": "approved",
+   "approved_by": "Priya Nair, CEO",
+   "approved_at": "2026-12-23T17:23:52.026Z",
+   "created_at": "2026-12-23T17:23:51.999Z",
+   "updated_at": "2026-12-23T17:23:52.026Z"
+  },
+  "undecided_controls": [],
+  "entries": [
+   {
+    "control_id": "A.2.2",
+    "applicable": true,
+    "justification": "Sets management direction required by clause 5.2.",
+    "implementation_status": "partial",
+    "responsible": "Daniel Okafor, AI Governance Lead",
+    "basis": "decision",
+    "title": "AI policy"
+   },
+   {
+    "control_id": "A.2.3",
+    "applicable": true,
+    "justification": "Sets management direction required by clause 5.2.",
+    "implementation_status": "not_implemented",
+    "responsible": "Daniel Okafor, AI Governance Lead",
+    "basis": "decision",
+    "title": "Alignment with other organizational policies"
+   },
+   {
+    "control_id": "A.2.4",
+    "applicable": true,
+    "justification": "Sets management direction required by clause 5.2.",
+    "implementation_status": "not_implemented",
+    "responsible": "Daniel Okafor, AI Governance Lead",
+    "basis": "decision",
+    "title": "Review of the AI policy"
+   },
+   {
+    "control_id": "A.3.2",
+    "applicable": true,
+    "justification": "Clear accountability is needed because three teams share the AI work.",
+    "implementation_status": "implemented",
+    "responsible": "Daniel Okafor, AI Governance Lead",
+    "basis": "decision",
+    "title": "AI roles and responsibilities"
+   },
+   {
+    "control_id": "A.3.3",
+    "applicable": true,
+    "justification": "Clear accountability is needed because three teams share the AI work.",
+    "implementation_status": "not_implemented",
+    "responsible": "Daniel Okafor, AI Governance Lead",
+    "basis": "decision",
+    "title": "Reporting of concerns"
+   },
+   {
+    "control_id": "A.4.2",
+    "applicable": true,
+    "justification": "We cannot assess risks and impacts without knowing what each system depends on.",
+    "implementation_status": "implemented",
+    "responsible": "Daniel Okafor, AI Governance Lead",
+    "basis": "decision",
+    "title": "Resource documentation"
+   },
+   {
+    "control_id": "A.4.3",
+    "applicable": true,
+    "justification": "We cannot assess risks and impacts without knowing what each system depends on.",
+    "implementation_status": "implemented",
+    "responsible": "Daniel Okafor, AI Governance Lead",
+    "basis": "decision",
+    "title": "Data resources"
+   },
+   {
+    "control_id": "A.4.4",
+    "applicable": true,
+    "justification": "We cannot assess risks and impacts without knowing what each system depends on.",
+    "implementation_status": "implemented",
+    "responsible": "Daniel Okafor, AI Governance Lead",
+    "basis": "decision",
+    "title": "Tooling resources"
+   },
+   {
+    "control_id": "A.4.5",
+    "applicable": true,
+    "justification": "We cannot assess risks and impacts without knowing what each system depends on.",
+    "implementation_status": "implemented",
+    "responsible": "Daniel Okafor, AI Governance Lead",
+    "basis": "decision",
+    "title": "System and computing resources"
+   },
+   {
+    "control_id": "A.4.6",
+    "applicable": true,
+    "justification": "Needed to treat RISK-004.",
+    "implementation_status": "implemented",
+    "responsible": null,
+    "basis": "risk_treatment",
+    "title": "Human resources"
+   },
+   {
+    "control_id": "A.5.2",
+    "applicable": true,
+    "justification": "RankRight affects access to work, so impacts on people must be assessed.",
+    "implementation_status": "partial",
+    "responsible": "Daniel Okafor, AI Governance Lead",
+    "basis": "decision",
+    "title": "AI system impact assessment process"
+   },
+   {
+    "control_id": "A.5.3",
+    "applicable": true,
+    "justification": "RankRight affects access to work, so impacts on people must be assessed.",
+    "implementation_status": "implemented",
+    "responsible": "Daniel Okafor, AI Governance Lead",
+    "basis": "decision",
+    "title": "Documentation of AI system impact assessments"
+   },
+   {
+    "control_id": "A.5.4",
+    "applicable": true,
+    "justification": "Needed to treat RISK-001.",
+    "implementation_status": "implemented",
+    "responsible": null,
+    "basis": "risk_treatment",
+    "title": "Assessing AI system impact on individuals or groups of individuals"
+   },
+   {
+    "control_id": "A.5.5",
+    "applicable": true,
+    "justification": "RankRight affects access to work, so impacts on people must be assessed.",
+    "implementation_status": "implemented",
+    "responsible": "Daniel Okafor, AI Governance Lead",
+    "basis": "decision",
+    "title": "Assessing societal impacts of AI systems"
+   },
+   {
+    "control_id": "A.6.1.2",
+    "applicable": true,
+    "justification": "We develop and operate RankRight ourselves.",
+    "implementation_status": "not_implemented",
+    "responsible": "Sofia Marin, Head of ML",
+    "basis": "decision",
+    "title": "Objectives for responsible development of AI system"
+   },
+   {
+    "control_id": "A.6.1.3",
+    "applicable": true,
+    "justification": "We develop and operate RankRight ourselves.",
+    "implementation_status": "partial",
+    "responsible": "Sofia Marin, Head of ML",
+    "basis": "decision",
+    "title": "Processes for responsible AI system design and development"
+   },
+   {
+    "control_id": "A.6.2.2",
+    "applicable": true,
+    "justification": "We develop and operate RankRight ourselves.",
+    "implementation_status": "partial",
+    "responsible": "Sofia Marin, Head of ML",
+    "basis": "decision",
+    "title": "AI system requirements and specification"
+   },
+   {
+    "control_id": "A.6.2.3",
+    "applicable": true,
+    "justification": "We develop and operate RankRight ourselves.",
+    "implementation_status": "partial",
+    "responsible": "Sofia Marin, Head of ML",
+    "basis": "decision",
+    "title": "Documentation of AI system design and development"
+   },
+   {
+    "control_id": "A.6.2.4",
+    "applicable": true,
+    "justification": "Needed to treat RISK-001.",
+    "implementation_status": "partial",
+    "responsible": null,
+    "basis": "risk_treatment",
+    "title": "AI system verification and validation"
+   },
+   {
+    "control_id": "A.6.2.5",
+    "applicable": true,
+    "justification": "We develop and operate RankRight ourselves.",
+    "implementation_status": "not_implemented",
+    "responsible": "Sofia Marin, Head of ML",
+    "basis": "decision",
+    "title": "AI system deployment"
+   },
+   {
+    "control_id": "A.6.2.6",
+    "applicable": true,
+    "justification": "Needed to treat RISK-003.",
+    "implementation_status": "not_implemented",
+    "responsible": null,
+    "basis": "risk_treatment",
+    "title": "AI system operation and monitoring"
+   },
+   {
+    "control_id": "A.6.2.7",
+    "applicable": true,
+    "justification": "We develop and operate RankRight ourselves.",
+    "implementation_status": "not_implemented",
+    "responsible": "Sofia Marin, Head of ML",
+    "basis": "decision",
+    "title": "AI system technical documentation"
+   },
+   {
+    "control_id": "A.6.2.8",
+    "applicable": true,
+    "justification": "Needed to treat RISK-003.",
+    "implementation_status": "not_implemented",
+    "responsible": null,
+    "basis": "risk_treatment",
+    "title": "AI system recording of event logs"
+   },
+   {
+    "control_id": "A.7.2",
+    "applicable": true,
+    "justification": "We train on historic application data with known gaps.",
+    "implementation_status": "partial",
+    "responsible": "Sofia Marin, Head of ML",
+    "basis": "decision",
+    "title": "Data for development and enhancement of AI system"
+   },
+   {
+    "control_id": "A.7.3",
+    "applicable": true,
+    "justification": "We train on historic application data with known gaps.",
+    "implementation_status": "partial",
+    "responsible": "Sofia Marin, Head of ML",
+    "basis": "decision",
+    "title": "Acquisition of data"
+   },
+   {
+    "control_id": "A.7.4",
+    "applicable": true,
+    "justification": "Needed to treat RISK-001.",
+    "implementation_status": "partial",
+    "responsible": null,
+    "basis": "risk_treatment",
+    "title": "Quality of data for AI systems"
+   },
+   {
+    "control_id": "A.7.5",
+    "applicable": true,
+    "justification": "We train on historic application data with known gaps.",
+    "implementation_status": "not_implemented",
+    "responsible": "Sofia Marin, Head of ML",
+    "basis": "decision",
+    "title": "Data provenance"
+   },
+   {
+    "control_id": "A.7.6",
+    "applicable": true,
+    "justification": "We train on historic application data with known gaps.",
+    "implementation_status": "not_implemented",
+    "responsible": "Sofia Marin, Head of ML",
+    "basis": "decision",
+    "title": "Data preparation"
+   },
+   {
+    "control_id": "A.8.2",
+    "applicable": true,
+    "justification": "Needed to treat RISK-002.",
+    "implementation_status": "partial",
+    "responsible": null,
+    "basis": "risk_treatment",
+    "title": "System documentation and information for users"
+   },
+   {
+    "control_id": "A.8.3",
+    "applicable": true,
+    "justification": "Customers and applicants need information and a way to report problems.",
+    "implementation_status": "not_implemented",
+    "responsible": "Daniel Okafor, AI Governance Lead",
+    "basis": "decision",
+    "title": "External reporting"
+   },
+   {
+    "control_id": "A.8.4",
+    "applicable": true,
+    "justification": "Customers and applicants need information and a way to report problems.",
+    "implementation_status": "not_implemented",
+    "responsible": "Daniel Okafor, AI Governance Lead",
+    "basis": "decision",
+    "title": "Communication of incidents"
+   },
+   {
+    "control_id": "A.8.5",
+    "applicable": true,
+    "justification": "Customers and applicants need information and a way to report problems.",
+    "implementation_status": "not_implemented",
+    "responsible": "Daniel Okafor, AI Governance Lead",
+    "basis": "decision",
+    "title": "Information for interested parties"
+   },
+   {
+    "control_id": "A.9.2",
+    "applicable": true,
+    "justification": "Needed to treat RISK-004.",
+    "implementation_status": "implemented",
+    "responsible": null,
+    "basis": "risk_treatment",
+    "title": "Processes for responsible use of AI systems"
+   },
+   {
+    "control_id": "A.9.3",
+    "applicable": true,
+    "justification": "Staff and customers both use AI systems in scope.",
+    "implementation_status": "not_implemented",
+    "responsible": "Daniel Okafor, AI Governance Lead",
+    "basis": "decision",
+    "title": "Objectives for responsible use of AI system"
+   },
+   {
+    "control_id": "A.9.4",
+    "applicable": true,
+    "justification": "Needed to treat RISK-002.",
+    "implementation_status": "not_implemented",
+    "responsible": null,
+    "basis": "risk_treatment",
+    "title": "Intended use of the AI system"
+   },
+   {
+    "control_id": "A.10.2",
+    "applicable": true,
+    "justification": "Needed to treat RISK-002.",
+    "implementation_status": "not_implemented",
+    "responsible": null,
+    "basis": "risk_treatment",
+    "title": "Allocating responsibilities"
+   },
+   {
+    "control_id": "A.10.3",
+    "applicable": true,
+    "justification": "Needed to treat RISK-004.",
+    "implementation_status": "partial",
+    "responsible": null,
+    "basis": "risk_treatment",
+    "title": "Suppliers"
+   },
+   {
+    "control_id": "A.10.4",
+    "applicable": true,
+    "justification": "Needed to treat RISK-002.",
+    "implementation_status": "not_implemented",
+    "responsible": null,
+    "basis": "risk_treatment",
+    "title": "Customers"
+   }
+  ]
+ },
+ "frameworks": [
+  {
+   "id": "eu_ai_act",
+   "name": "EU AI Act",
+   "region": "EU",
+   "type": "law",
+   "binding": true,
+   "status": "In force. Prohibitions since 2 Feb 2025, two more since 2 Dec 2026. Transparency (Art. 50) since 2 Aug 2026. High-risk duties from 2 Dec 2027 (Annex III) and 2 Aug 2028 (Annex I products).",
+   "applies_when": "You place AI systems on the EU market, use them in the EU, or their output is used in the EU, wherever you are based.",
+   "force": "law",
+   "region_matches_profile": true,
+   "items": 21,
+   "decision": "in_scope"
+  },
+  {
+   "id": "colorado_adm",
+   "name": "Colorado automated decision-making law (SB 26-189)",
+   "region": "US",
+   "type": "law",
+   "binding": true,
+   "status": "Applies to decisions made on or after 1 Jan 2027. Replaced the 2024 Colorado AI Act (SB 24-205), which never took effect. Other US states have their own laws, which are not mapped here.",
+   "applies_when": "You do business in Colorado and make or use technology that materially influences decisions about jobs, lending, housing, insurance, health care, education or public services.",
+   "force": "law",
+   "region_matches_profile": false,
+   "items": 6,
+   "decision": "undecided"
+  },
+  {
+   "id": "nist_ai_rmf",
+   "name": "NIST AI Risk Management Framework 1.0",
+   "region": "US",
+   "type": "framework",
+   "binding": false,
+   "status": "Version 1.0 (January 2023) is the current final version. NIST published a draft version 2.0 on 9 Dec 2026, with comments open until 8 Feb 2027.",
+   "applies_when": "You want a structure for AI risk work, or US customers, contracts or laws point to it.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 19,
+   "decision": "in_scope"
+  },
+  {
+   "id": "nist_genai",
+   "name": "NIST AI 600-1 Generative AI Profile",
+   "region": "US",
+   "type": "framework",
+   "binding": false,
+   "status": "Published 26 July 2024. Companion to AI RMF 1.0.",
+   "applies_when": "You build or use generative AI and want a checklist of its typical risks.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 12,
+   "decision": "undecided"
+  },
+  {
+   "id": "fs_ai_rmf",
+   "name": "Financial Services AI Risk Management Framework",
+   "region": "US",
+   "type": "framework",
+   "binding": false,
+   "sector": "finance",
+   "status": "Released 19 Feb 2026. 230 control objectives, chosen by AI adoption stage. It publishes its own ISO/IEC 42001 mapping; use that for detailed work. Only the main themes are mapped here.",
+   "applies_when": "You are a financial institution, or supply AI to one, in the United States.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 7,
+   "decision": "undecided"
+  },
+  {
+   "id": "ca_pipeda",
+   "name": "PIPEDA, Canada's private-sector privacy law",
+   "region": "Canada",
+   "type": "law",
+   "binding": true,
+   "status": "In force. Has no AI chapter, but its ten principles apply when AI uses personal information. Bill C-36 would replace it; that bill is not law. Quebec, Alberta and British Columbia have their own private-sector laws.",
+   "applies_when": "You collect, use or disclose personal information in commercial activity in Canada.",
+   "force": "law",
+   "region_matches_profile": true,
+   "items": 10,
+   "decision": "in_scope"
+  },
+  {
+   "id": "ca_qc_law25",
+   "name": "Quebec Law 25: privacy and automated decisions",
+   "province": "Quebec",
+   "region": "Canada",
+   "type": "law",
+   "binding": true,
+   "status": "In force. Section numbers are from the private-sector act (P-39.1). Public bodies have matching duties in the Access Act (A-2.1), ss. 63.5, 65.2 and 70.1.",
+   "applies_when": "You carry on business in Quebec and hold personal information. Get advice if you serve Quebec from another province.",
+   "force": "law",
+   "region_matches_profile": false,
+   "items": 6,
+   "decision": "undecided"
+  },
+  {
+   "id": "ca_on_hiring",
+   "name": "Ontario: AI disclosure in job postings",
+   "province": "Ontario",
+   "region": "Canada",
+   "type": "law",
+   "binding": true,
+   "status": "In force since 1 Jan 2026.",
+   "applies_when": "You have 25 or more employees and advertise jobs publicly in Ontario. If you sell hiring software, your customers have this duty.",
+   "force": "law",
+   "region_matches_profile": true,
+   "items": 3,
+   "decision": "in_scope"
+  },
+  {
+   "id": "ca_mb_pricing",
+   "name": "Manitoba: personalized algorithmic pricing",
+   "province": "Manitoba",
+   "region": "Canada",
+   "type": "law",
+   "binding": true,
+   "status": "In force since 1 July 2026.",
+   "applies_when": "You sell goods to consumers in Manitoba online or with electronic shelf labels, and set prices with data about the customer.",
+   "force": "law",
+   "region_matches_profile": false,
+   "items": 3,
+   "decision": "undecided"
+  },
+  {
+   "id": "ca_on_edsta",
+   "name": "Ontario Enhancing Digital Security and Trust Act: AI part",
+   "province": "Ontario",
+   "region": "Canada",
+   "type": "law",
+   "binding": false,
+   "sector": "public",
+   "status": "The Act is in force, but its AI duties need a regulation and none has been made. The two regulations of July 2026 cover cyber security and students' data. Prepare and watch.",
+   "applies_when": "You are an Ontario public body: ministry, municipality, hospital, university, school board or children's aid society. Suppliers may see the duties in contracts.",
+   "force": "law, no AI duties yet",
+   "region_matches_profile": true,
+   "items": 6,
+   "decision": "undecided"
+  },
+  {
+   "id": "ca_mb_public_ai",
+   "name": "Manitoba Public Sector AI and Cybersecurity Governance Act",
+   "province": "Manitoba",
+   "region": "Canada",
+   "type": "law",
+   "binding": false,
+   "sector": "public",
+   "status": "Passed on 1 June 2026. It starts on a date to be proclaimed, and its duties need regulations. Not in force when last checked.",
+   "applies_when": "You are a Manitoba public body, or supply AI to one.",
+   "force": "law, no AI duties yet",
+   "region_matches_profile": false,
+   "items": 6,
+   "decision": "undecided"
+  },
+  {
+   "id": "ca_ab_popa",
+   "name": "Alberta Protection of Privacy Act: automated systems",
+   "province": "Alberta",
+   "region": "Canada",
+   "type": "law",
+   "binding": true,
+   "sector": "public",
+   "status": "In force since 11 June 2025. Privacy management programs have been required since 11 June 2026.",
+   "applies_when": "You are an Alberta public body, or run systems for one.",
+   "force": "law",
+   "region_matches_profile": false,
+   "items": 4,
+   "decision": "undecided"
+  },
+  {
+   "id": "ca_fed_adm",
+   "name": "Canada: Directive on Automated Decision-Making",
+   "region": "Canada",
+   "type": "directive",
+   "binding": true,
+   "sector": "public",
+   "status": "In force. Last changed 24 June 2025; older systems had to comply by 24 June 2026. Binds federal institutions, not companies.",
+   "applies_when": "You are a federal institution, or supply systems that help one decide about people.",
+   "force": "binding on government",
+   "region_matches_profile": true,
+   "items": 16,
+   "decision": "undecided"
+  },
+  {
+   "id": "ca_on_directive",
+   "name": "Ontario Responsible Use of AI Directive",
+   "province": "Ontario",
+   "region": "Canada",
+   "type": "directive",
+   "binding": true,
+   "sector": "public",
+   "status": "In force since 1 Dec 2024. Binds ministries and provincial agencies, not companies.",
+   "applies_when": "You are an Ontario ministry or provincial agency, or supply AI to one.",
+   "force": "binding on government",
+   "region_matches_profile": true,
+   "items": 7,
+   "decision": "undecided"
+  },
+  {
+   "id": "ca_qc_public_ai",
+   "name": "Quebec: rules for AI in public bodies",
+   "province": "Quebec",
+   "region": "Canada",
+   "type": "directive",
+   "binding": true,
+   "sector": "public",
+   "status": "Generative AI measures in force since 5 Dec 2025, with up to six months to phase them in. The statement of principles (order 2025-02) replaced the 2024 version. Published in French.",
+   "applies_when": "You are a Quebec public body, or supply AI to one.",
+   "force": "binding on government",
+   "region_matches_profile": false,
+   "items": 10,
+   "decision": "undecided"
+  },
+  {
+   "id": "ca_osfi_e23",
+   "name": "OSFI Guideline E-23: model risk management",
+   "region": "Canada",
+   "type": "supervisory",
+   "binding": false,
+   "sector": "finance",
+   "status": "Final text of Sept 2025. Takes effect on 1 May 2027. Covers AI and other models.",
+   "applies_when": "You are a federally regulated bank, insurer or trust company, or supply models to one.",
+   "force": "regulator's expectations",
+   "region_matches_profile": true,
+   "items": 9,
+   "decision": "undecided"
+  },
+  {
+   "id": "ca_qc_amf",
+   "name": "Quebec AMF guideline on the use of AI",
+   "province": "Quebec",
+   "region": "Canada",
+   "type": "supervisory",
+   "binding": false,
+   "sector": "finance",
+   "status": "Final text of spring 2026. Takes effect on 1 May 2027. Mapped from English summaries by law firms; the guideline itself is in French.",
+   "applies_when": "You are an insurer, financial cooperative, trust company or deposit institution operating in Quebec.",
+   "force": "regulator's expectations",
+   "region_matches_profile": false,
+   "items": 9,
+   "decision": "undecided"
+  },
+  {
+   "id": "ca_csa_11_348",
+   "name": "Canadian securities regulators' notice on AI (11-348)",
+   "region": "Canada",
+   "type": "supervisory",
+   "binding": false,
+   "sector": "finance",
+   "status": "Published 5 Dec 2024. Creates no new rules; explains how existing securities law applies.",
+   "applies_when": "You are a registrant, investment fund, public company or other capital market participant using AI.",
+   "force": "regulator's expectations",
+   "region_matches_profile": true,
+   "items": 4,
+   "decision": "undecided"
+  },
+  {
+   "id": "ca_genai_code",
+   "name": "Canada: Voluntary Code for advanced generative AI",
+   "region": "Canada",
+   "type": "code",
+   "binding": false,
+   "status": "Published September 2023. Voluntary.",
+   "applies_when": "You develop or run advanced generative AI systems.",
+   "force": "voluntary",
+   "region_matches_profile": true,
+   "items": 6,
+   "decision": "out_of_scope"
+  },
+  {
+   "id": "ca_privacy_genai",
+   "name": "Canadian privacy regulators' principles for generative AI",
+   "region": "Canada",
+   "type": "guidance",
+   "binding": false,
+   "status": "Published 7 Dec 2023. Explains how existing, binding privacy laws apply.",
+   "applies_when": "You build or use generative AI that touches personal information in Canada.",
+   "force": "voluntary",
+   "region_matches_profile": true,
+   "items": 9,
+   "decision": "undecided"
+  },
+  {
+   "id": "ca_on_principles",
+   "name": "Ontario IPC and OHRC principles for responsible AI",
+   "province": "Ontario",
+   "region": "Canada",
+   "type": "guidance",
+   "binding": false,
+   "status": "Published January 2026. Not law, but both regulators say they will use them when they assess organizations.",
+   "applies_when": "You use AI in Ontario, above all in the public sector.",
+   "force": "voluntary",
+   "region_matches_profile": true,
+   "items": 6,
+   "decision": "undecided"
+  },
+  {
+   "id": "ca_on_hria",
+   "name": "Human Rights AI Impact Assessment",
+   "province": "Ontario",
+   "region": "Canada",
+   "type": "guidance",
+   "binding": false,
+   "status": "Published November 2024. A voluntary questionnaire. It gives no protection from liability.",
+   "applies_when": "Your AI affects people's access to jobs, housing, services or benefits.",
+   "force": "voluntary",
+   "region_matches_profile": true,
+   "items": 7,
+   "decision": "undecided"
+  },
+  {
+   "id": "ca_dgsi_101",
+   "name": "CAN/DGSI 101:2025 Ethical AI for small and medium organizations",
+   "region": "Canada",
+   "type": "standard",
+   "binding": false,
+   "status": "National Standard of Canada, second edition, 2025. Replaced CAN/CIOSC 101:2019. Free to download. Only its published themes are mapped.",
+   "applies_when": "You have fewer than about 500 employees and want a lighter standard than ISO 42001, or a first step towards it.",
+   "force": "voluntary",
+   "region_matches_profile": true,
+   "items": 4,
+   "decision": "undecided"
+  },
+  {
+   "id": "iso_23894",
+   "name": "ISO/IEC 23894:2023 AI risk management",
+   "region": "Global",
+   "type": "standard",
+   "binding": false,
+   "status": "Published 2023. Guidance; cannot be certified.",
+   "applies_when": "You want more detailed guidance for the risk work that ISO 42001 clauses 6.1 and 8.2 require. Builds on ISO 31000.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 9,
+   "decision": "undecided"
+  },
+  {
+   "id": "iso_24028",
+   "name": "ISO/IEC TR 24028:2020 Trustworthiness in AI",
+   "region": "Global",
+   "type": "guidance",
+   "binding": false,
+   "status": "Technical report, published May 2020. Background, not requirements.",
+   "applies_when": "You want shared terms for what makes AI trustworthy.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 6,
+   "decision": "undecided"
+  },
+  {
+   "id": "iso_24029",
+   "name": "ISO/IEC 24029 Robustness of neural networks",
+   "region": "Global",
+   "type": "standard",
+   "binding": false,
+   "status": "Part 1 is a technical report (2021); part 2 on formal methods is a standard (2023).",
+   "applies_when": "You develop or validate neural networks and wrong answers could cause harm.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 4,
+   "decision": "undecided"
+  },
+  {
+   "id": "iso_27090",
+   "name": "ISO/IEC 27090:2026 Security threats to AI systems",
+   "region": "Global",
+   "type": "standard",
+   "binding": false,
+   "status": "Published 14 Oct 2026. Guidance. Covers AI agents only briefly.",
+   "applies_when": "You build or run AI systems that could be attacked, especially with an ISO/IEC 27001 programme.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 5,
+   "decision": "undecided"
+  },
+  {
+   "id": "en_18286",
+   "name": "EN 18286:2026 Quality management for the EU AI Act",
+   "region": "EU",
+   "type": "standard",
+   "binding": false,
+   "status": "Published July 2026. Its reference has been in the EU Official Journal since 14 Oct 2026, so following it gives a presumption of conformity with the parts of Art. 17 and Art. 11(1) it covers. The text is paid; only its published themes are mapped.",
+   "applies_when": "You are a provider of high-risk AI systems under the EU AI Act.",
+   "force": "voluntary",
+   "region_matches_profile": true,
+   "items": 4,
+   "decision": "undecided"
+  },
+  {
+   "id": "eu_content_code",
+   "name": "EU Code of Practice on AI-generated content",
+   "region": "EU",
+   "type": "code",
+   "binding": false,
+   "status": "Final text 10 June 2026. Signing is voluntary, but the Art. 50 duties behind it are law since 2 Aug 2026. Interoperable detection by 2 Feb 2027.",
+   "applies_when": "You provide generative AI, publish deep fakes or publish AI-written text on public matters in the EU.",
+   "force": "voluntary",
+   "region_matches_profile": true,
+   "items": 4,
+   "decision": "watching"
+  },
+  {
+   "id": "oecd_ai",
+   "name": "OECD AI Principles",
+   "region": "Global",
+   "type": "framework",
+   "binding": false,
+   "status": "Adopted 2019, revised May 2024. The five principles are mapped; the five recommendations to governments are not.",
+   "applies_when": "You want values that most national rules share, for policy or multinational work.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 5,
+   "decision": "undecided"
+  },
+  {
+   "id": "unesco_ethics",
+   "name": "UNESCO Recommendation on the Ethics of AI",
+   "region": "Global",
+   "type": "framework",
+   "binding": false,
+   "status": "Adopted November 2021. Addressed mainly to governments.",
+   "applies_when": "You work in education, health or public services, or report on ethics and sustainability.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 10,
+   "decision": "undecided"
+  },
+  {
+   "id": "g7_code",
+   "name": "G7 Hiroshima Code of Conduct for advanced AI",
+   "region": "Global",
+   "type": "code",
+   "binding": false,
+   "status": "Issued 30 Oct 2023. The OECD runs a voluntary public reporting framework for it.",
+   "applies_when": "You develop foundation models or other advanced generative AI.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 11,
+   "decision": "undecided"
+  },
+  {
+   "id": "owasp_llm",
+   "name": "OWASP Top 10 for LLM Applications 2026",
+   "region": "Global",
+   "type": "guidance",
+   "binding": false,
+   "status": "2026 edition, published 4 Aug 2026. Numbers changed from the 2025 list. Agents have a separate OWASP list.",
+   "applies_when": "You build or buy applications that use large language models.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 10,
+   "decision": "in_scope"
+  },
+  {
+   "id": "uk_principles",
+   "name": "UK AI regulation principles",
+   "region": "UK",
+   "type": "guidance",
+   "binding": false,
+   "status": "White paper of March 2023. Not law; existing regulators apply the principles in their sectors.",
+   "applies_when": "You operate in the UK, especially in a regulated sector.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 5,
+   "decision": "undecided"
+  },
+  {
+   "id": "uk_ico",
+   "name": "UK ICO guidance on AI and data protection",
+   "region": "UK",
+   "type": "guidance",
+   "binding": false,
+   "status": "Explains binding UK data protection law. Under review after the Data (Use and Access) Act 2025. Final guidance on automated decisions came out on 9 Dec 2026.",
+   "applies_when": "Your AI processes personal data of people in the UK.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 7,
+   "decision": "undecided"
+  },
+  {
+   "id": "sg_model",
+   "name": "Singapore Model AI Governance Framework",
+   "region": "Singapore",
+   "type": "framework",
+   "binding": false,
+   "status": "Second edition, January 2020.",
+   "applies_when": "You deploy AI in Singapore.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 4,
+   "decision": "undecided"
+  },
+  {
+   "id": "sg_agentic",
+   "name": "Singapore framework for agentic AI",
+   "region": "Singapore",
+   "type": "framework",
+   "binding": false,
+   "status": "Launched 22 Jan 2026; version 1.5 of 20 May 2026.",
+   "applies_when": "You build or use AI agents that plan and act on their own, in Singapore or elsewhere.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 4,
+   "decision": "undecided"
+  },
+  {
+   "id": "sg_ai_verify",
+   "name": "AI Verify testing framework",
+   "region": "Singapore",
+   "type": "framework",
+   "binding": false,
+   "status": "Updated May 2025. The Foundation publishes its own ISO/IEC 42001 crosswalk (July 2025); use that for detailed work.",
+   "applies_when": "You want to show responsible AI through tests and process checks.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 11,
+   "decision": "undecided"
+  },
+  {
+   "id": "sg_feat",
+   "name": "MAS FEAT principles and Veritas method",
+   "region": "Singapore",
+   "type": "guidance",
+   "binding": false,
+   "sector": "finance",
+   "status": "FEAT dates from 2018. MAS also issued AI risk management guidelines on 7 Oct 2026, which apply in stages from 7 Oct 2027. Those are not mapped here; get them if you are a Singapore financial institution.",
+   "applies_when": "You are a financial institution in Singapore, or supply AI to one.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 4,
+   "decision": "undecided"
+  },
+  {
+   "id": "au_guidance",
+   "name": "Australia: Guidance for AI Adoption",
+   "region": "Australia",
+   "type": "guidance",
+   "binding": false,
+   "status": "Published 21 Oct 2025. Current national guidance; replaced the Voluntary AI Safety Standard and builds on the 2019 AI Ethics Principles.",
+   "applies_when": "You use or build AI in Australia.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 6,
+   "decision": "undecided"
+  },
+  {
+   "id": "jp_genai_code",
+   "name": "Japan code on generative AI, IP and transparency",
+   "region": "Japan",
+   "type": "code",
+   "binding": false,
+   "status": "Adopted 25 Aug 2026. Follow it or publicly explain why not. Notifications have been open since 26 Oct 2026.",
+   "applies_when": "You develop or provide generative AI to users in Japan, including from abroad.",
+   "force": "voluntary",
+   "region_matches_profile": false,
+   "items": 4,
+   "decision": "undecided"
+  }
+ ],
+ "audits": [
+  {
+   "audit": {
+    "id": "AUD-001",
+    "title": "RankRight life cycle and impact",
+    "scope": "Impact assessment, validation and monitoring of RankRight",
+    "requirement_ids": [
+     "6.1.4",
+     "8.4",
+     "A.5.2",
+     "A.6.2.4",
+     "A.6.2.6"
+    ],
+    "lead_auditor": "Marc Dubois, external auditor",
+    "independence_statement": "External contractor with no role in building or running RankRight.",
+    "planned_date": "2026-12-23",
+    "status": "completed",
+    "completed_on": "2026-12-23",
+    "conclusion": "The impact assessment process works and covers people outside the company. Operational monitoring does not yet meet requirements.",
+    "created_at": "2026-12-23T17:23:52.044Z",
+    "updated_at": "2026-12-23T17:23:52.065Z"
+   },
+   "findings": [
+    {
+     "id": "FND-001",
+     "source": "audit",
+     "audit_id": "AUD-001",
+     "incident_id": null,
+     "type": "minor_nonconformity",
+     "requirement_id": "A.6.2.6",
+     "description": "RankRight is in operation without a defined monitoring plan.",
+     "objective_evidence": "No plan could be shown. The Head of ML confirmed that checks are made when customers complain.",
+     "created_at": "2026-12-23T17:23:52.047Z",
+     "updated_at": "2026-12-23T17:23:52.047Z",
+     "corrective_actions": [
+      {
+       "id": "CAR-001",
+       "finding_id": "FND-001",
+       "root_cause": "The release process ends at deployment and gives nobody responsibility for monitoring.",
+       "correction": null,
+       "action": "Add a monitoring gate to the life cycle procedure and assign an owner per system.",
+       "owner": "Sofia Marin, Head of ML",
+       "due_date": "2027-02-23",
+       "status": "open",
+       "effectiveness_result": null,
+       "verified_by": null,
+       "closed_on": null,
+       "created_at": "2026-12-23T17:23:52.052Z",
+       "updated_at": "2026-12-23T17:23:52.052Z"
+      }
+     ]
+    },
+    {
+     "id": "FND-002",
+     "source": "audit",
+     "audit_id": "AUD-001",
+     "incident_id": null,
+     "type": "observation",
+     "requirement_id": "A.6.2.4",
+     "description": "Validation reports show averages only.",
+     "objective_evidence": "Reports for the last three releases contain no results by group.",
+     "created_at": "2026-12-23T17:23:52.049Z",
+     "updated_at": "2026-12-23T17:23:52.049Z",
+     "corrective_actions": []
+    }
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "id": "FND-001",
+   "source": "audit",
+   "audit_id": "AUD-001",
+   "incident_id": null,
+   "type": "minor_nonconformity",
+   "requirement_id": "A.6.2.6",
+   "description": "RankRight is in operation without a defined monitoring plan.",
+   "objective_evidence": "No plan could be shown. The Head of ML confirmed that checks are made when customers complain.",
+   "created_at": "2026-12-23T17:23:52.047Z",
+   "updated_at": "2026-12-23T17:23:52.047Z",
+   "corrective_actions": [
+    {
+     "id": "CAR-001",
+     "finding_id": "FND-001",
+     "root_cause": "The release process ends at deployment and gives nobody responsibility for monitoring.",
+     "correction": null,
+     "action": "Add a monitoring gate to the life cycle procedure and assign an owner per system.",
+     "owner": "Sofia Marin, Head of ML",
+     "due_date": "2027-02-23",
+     "status": "open",
+     "effectiveness_result": null,
+     "verified_by": null,
+     "closed_on": null,
+     "created_at": "2026-12-23T17:23:52.052Z",
+     "updated_at": "2026-12-23T17:23:52.052Z"
+    }
+   ]
+  },
+  {
+   "id": "FND-002",
+   "source": "audit",
+   "audit_id": "AUD-001",
+   "incident_id": null,
+   "type": "observation",
+   "requirement_id": "A.6.2.4",
+   "description": "Validation reports show averages only.",
+   "objective_evidence": "Reports for the last three releases contain no results by group.",
+   "created_at": "2026-12-23T17:23:52.049Z",
+   "updated_at": "2026-12-23T17:23:52.049Z",
+   "corrective_actions": []
+  },
+  {
+   "id": "FND-003",
+   "source": "incident",
+   "audit_id": null,
+   "incident_id": "INC-001",
+   "type": "improvement_opportunity",
+   "requirement_id": "A.8.2",
+   "description": "Give customers a plain-language explanation of the main ranking factors to pass on to applicants.",
+   "objective_evidence": "INC-001: a customer could not explain a low ranking.",
+   "created_at": "2026-12-23T17:23:52.053Z",
+   "updated_at": "2026-12-23T17:23:52.053Z",
+   "corrective_actions": [
+    {
+     "id": "CAR-002",
+     "finding_id": "FND-003",
+     "root_cause": "User information was written for recruiters only.",
+     "correction": null,
+     "action": "Publish an applicant notice and a one-page explanation of ranking factors.",
+     "owner": "Liam Chen, Support Director",
+     "due_date": "2027-03-23",
+     "status": "implemented",
+     "effectiveness_result": null,
+     "verified_by": null,
+     "closed_on": null,
+     "created_at": "2026-12-23T17:23:52.054Z",
+     "updated_at": "2026-12-23T17:23:52.061Z"
+    }
+   ]
+  }
+ ],
+ "acceptances": [
+  {
+   "id": "ACC-002",
+   "risk_id": "RISK-004",
+   "accepted_by": "Priya Nair, CEO",
+   "accepted_at": "2026-12-23T17:23:51.948Z",
+   "rationale": "Controls tested and residual score is within the threshold.",
+   "exception_justification": null,
+   "inherent_score": 9,
+   "residual_score": 3,
+   "accepted_score": 3,
+   "threshold": 6,
+   "ended_at": null,
+   "end_reason": null,
+   "updated_at": "2026-12-23T17:23:51.948Z",
+   "above_threshold": false
+  },
+  {
+   "id": "ACC-001",
+   "risk_id": "RISK-004",
+   "accepted_by": "Priya Nair, CEO",
+   "accepted_at": "2026-12-23T17:23:51.931Z",
+   "rationale": "The tool stays available while training runs.",
+   "exception_justification": "Temporary: until the data loss prevention rule is tested.",
+   "inherent_score": 9,
+   "residual_score": null,
+   "accepted_score": 9,
+   "threshold": 6,
+   "ended_at": "2026-12-23T17:23:51.943Z",
+   "end_reason": "Score changed from 9 to 3",
+   "updated_at": "2026-12-23T17:23:51.943Z",
+   "above_threshold": true
+  }
+ ],
+ "criteria": {
+  "low_max": 4,
+  "medium_max": 9,
+  "high_max": 16,
+  "acceptance_threshold": 6,
+  "likelihood_scale": [
+   "Rare",
+   "Unlikely",
+   "Possible",
+   "Likely",
+   "Almost certain"
+  ],
+  "severity_scale": [
+   "Negligible",
+   "Minor",
+   "Moderate",
+   "Major",
+   "Severe or irreversible"
+  ],
+  "approved_by": "Priya Nair, CEO"
+ },
+ "resources": [
+  {
+   "uri": "iso42001://org/profile",
+   "description": "Organization profile and AIMS scope"
+  },
+  {
+   "uri": "iso42001://readiness",
+   "description": "Certification record checks"
+  },
+  {
+   "uri": "iso42001://controls",
+   "description": "All 38 Annex A controls"
+  },
+  {
+   "uri": "iso42001://clauses",
+   "description": "Clauses 4 to 10"
+  },
+  {
+   "uri": "iso42001://systems",
+   "description": "AI system inventory"
+  },
+  {
+   "uri": "iso42001://risks",
+   "description": "AI risk register"
+  },
+  {
+   "uri": "iso42001://soa",
+   "description": "Latest Statement of Applicability"
+  },
+  {
+   "uri": "iso42001://frameworks",
+   "description": "Related laws and frameworks, with your decisions"
+  },
+  {
+   "uri": "iso42001://control/{id}",
+   "description": "One Annex A control"
+  },
+  {
+   "uri": "iso42001://system/{id}",
+   "description": "Full dossier for one AI system"
+  },
+  {
+   "uri": "iso42001://document/{id}",
+   "description": "One document"
+  },
+  {
+   "uri": "iso42001://framework/{id}",
+   "description": "One framework mapped to ISO 42001"
+  }
+ ],
+ "prompts": [
+  {
+   "name": "set_up_aims",
+   "description": "First run: profile, risk criteria, AI inventory and AI policy"
+  },
+  {
+   "name": "run_gap_assessment",
+   "description": "Assess all clauses and Annex A controls and produce a roadmap"
+  },
+  {
+   "name": "assess_ai_impact",
+   "description": "Impact assessment for one AI system, feeding the risk register"
+  },
+  {
+   "name": "treat_ai_risks",
+   "description": "Work through risks above the acceptance threshold"
+  },
+  {
+   "name": "prepare_soa",
+   "description": "Build and approve the Statement of Applicability"
+  },
+  {
+   "name": "run_internal_audit",
+   "description": "Plan and carry out an internal audit"
+  },
+  {
+   "name": "prepare_management_review",
+   "description": "Compile inputs and record decisions for clause 9.3"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "EVD-001",
+   "title": "AI awareness training completion",
+   "description": null,
+   "location": "https://intranet.example/training/ai-2026",
+   "requirement_ids": [
+    "7.2",
+    "7.3",
+    "A.4.6"
+   ],
+   "system_id": null,
+   "collected_by": "Liam Chen, Support Director",
+   "collected_on": "2026-12-23",
+   "valid_until": "2027-12-23",
+   "verification": "accepted",
+   "verified_by": "Daniel Okafor, AI Governance Lead",
+   "verified_at": "2026-12-23T17:23:52.038Z",
+   "verification_notes": "Compared the export with the HR staff list; 46 of 46 complete.",
+   "created_at": "2026-12-23T17:23:52.033Z",
+   "updated_at": "2026-12-23T17:23:52.038Z",
+   "expired": false
+  },
+  {
+   "id": "EVD-002",
+   "title": "RankRight validation report, release 4.2",
+   "description": "Overall results only",
+   "location": "https://intranet.example/ml/validation-4-2",
+   "requirement_ids": [
+    "A.6.2.4"
+   ],
+   "system_id": "SYS-001",
+   "collected_by": "Sofia Marin, Head of ML",
+   "collected_on": "2026-12-23",
+   "valid_until": null,
+   "verification": "pending",
+   "verified_by": null,
+   "verified_at": null,
+   "verification_notes": null,
+   "created_at": "2026-12-23T17:23:52.040Z",
+   "updated_at": "2026-12-23T17:23:52.040Z",
+   "expired": false
+  }
+ ],
+ "objectives": [
+  {
+   "id": "OBJ-001",
+   "title": "Fair ranking across age groups",
+   "kind": "responsible_development",
+   "annex_c_ref": "C.2.5",
+   "system_id": "SYS-001",
+   "measure": "Largest difference in shortlist rate between age groups",
+   "target": "5 percentage points or less",
+   "current_value": "9 points",
+   "actions": "Rebalance training data, add subgroup release gate",
+   "resources": "One analyst for 8 weeks",
+   "owner": "Sofia Marin, Head of ML",
+   "due_date": "2027-04-23",
+   "evaluation_method": "Release test report, checked by the AIMS manager",
+   "status": "active",
+   "created_at": "2026-12-23T17:23:52.030Z",
+   "updated_at": "2026-12-23T17:23:52.030Z",
+   "overdue": false
+  }
+ ],
+ "tools": [
+  {
+   "name": "check_readiness",
+   "description": "Check whether the records a certification audit would expect exist and are consistent, and list what is missing. Good starting point for 'what should we do next?'.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "import_csv",
+   "description": "Bulk-import AI systems, risks or gap assessment statuses from CSV text, all or nothing. Headers match the fields of register_ai_system or create_risk; gap_statuses needs assessment_id and the headers requirement_id, status, notes. Separate list values with ';'. The preview shows every parsed record. Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "ai_systems",
+       "risks",
+       "gap_statuses"
+      ]
+     },
+     "csv": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300000
+     },
+     "assessment_id": {
+      "description": "Only for gap_statuses",
+      "type": "string",
+      "pattern": "^GAP-\\d{3,}$"
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "kind",
+     "csv"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_controls",
+   "description": "Look up the 38 ISO/IEC 42001 Annex A controls. Filter by area or keyword, or pass control_id for full detail: typical evidence, ISO 27001 topics and every related framework item.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "control_id": {
+      "type": "string",
+      "maxLength": 20
+     },
+     "area": {
+      "type": "string",
+      "enum": [
+       "A.2",
+       "A.3",
+       "A.4",
+       "A.5",
+       "A.6",
+       "A.7",
+       "A.8",
+       "A.9",
+       "A.10"
+      ]
+     },
+     "search": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_clauses",
+   "description": "List the management system requirements in clauses 4 to 10 (32 assessable sub-clauses). All are mandatory for certification; none can be excluded.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "clause": {
+      "description": "Clause or prefix, e.g. '6' or '6.1.4'",
+      "type": "string",
+      "maxLength": 10
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_risk_prompts",
+   "description": "Annex C (informative) AI objectives and risk sources with prompting questions. Use it to find AI-specific risks beyond security.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "get_organization_profile",
+   "description": "Read the organization's profile and AIMS scope. Check this first in a new conversation.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "set_organization_profile",
+   "description": "Set the organization profile, AIMS scope and AI roles (clauses 4.1 to 4.3, 5.3). Replaces the whole profile. Used by generated documents. Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "jurisdictions": {
+      "minItems": 1,
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 80
+      }
+     },
+     "scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000,
+      "description": "AIMS scope statement"
+     },
+     "ai_roles": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "provider",
+        "developer",
+        "user",
+        "partner"
+       ]
+      },
+      "description": "The organization's roles for AI systems in scope"
+     },
+     "context_issues": {
+      "default": [],
+      "description": "Internal and external issues (4.1)",
+      "maxItems": 40,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 500
+      }
+     },
+     "interested_parties": {
+      "default": [],
+      "description": "4.2",
+      "maxItems": 40,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "party": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 150
+        },
+        "needs": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 500
+        }
+       },
+       "required": [
+        "party",
+        "needs"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "top_management": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "aims_manager": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "other_roles": {
+      "default": [],
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "role": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 100
+        },
+        "person": {
+         "type": "string",
+         "minLength": 2,
+         "maxLength": 120,
+         "description": "Person's name, optionally with job title"
+        }
+       },
+       "required": [
+        "role",
+        "person"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "name",
+     "jurisdictions",
+     "scope",
+     "ai_roles",
+     "top_management",
+     "aims_manager"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_frameworks",
+   "description": "Other AI laws, standards and frameworks related to ISO 42001 (41, e.g. EU AI Act, Canadian federal and provincial rules, NIST AI RMF, OECD, OWASP LLM), with status and the organization's decision on each. Pass framework_id for its requirements mapped to ISO 42001 and what ISO 42001 leaves out.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "framework_id": {
+      "type": "string",
+      "enum": [
+       "eu_ai_act",
+       "colorado_adm",
+       "nist_ai_rmf",
+       "nist_genai",
+       "fs_ai_rmf",
+       "ca_pipeda",
+       "ca_qc_law25",
+       "ca_on_hiring",
+       "ca_mb_pricing",
+       "ca_on_edsta",
+       "ca_mb_public_ai",
+       "ca_ab_popa",
+       "ca_fed_adm",
+       "ca_on_directive",
+       "ca_qc_public_ai",
+       "ca_osfi_e23",
+       "ca_qc_amf",
+       "ca_csa_11_348",
+       "ca_genai_code",
+       "ca_privacy_genai",
+       "ca_on_principles",
+       "ca_on_hria",
+       "ca_dgsi_101",
+       "iso_23894",
+       "iso_24028",
+       "iso_24029",
+       "iso_27090",
+       "en_18286",
+       "eu_content_code",
+       "oecd_ai",
+       "unesco_ethics",
+       "g7_code",
+       "owasp_llm",
+       "uk_principles",
+       "uk_ico",
+       "sg_model",
+       "sg_agentic",
+       "sg_ai_verify",
+       "sg_feat",
+       "au_guidance",
+       "jp_genai_code"
+      ]
+     },
+     "region": {
+      "type": "string",
+      "enum": [
+       "Global",
+       "EU",
+       "UK",
+       "US",
+       "Singapore",
+       "Australia",
+       "Japan",
+       "Canada"
+      ]
+     },
+     "binding_only": {
+      "default": false,
+      "description": "Only what imposes duties today",
+      "type": "boolean"
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "set_framework_decision",
+   "description": "Record whether a law or framework is in scope, being watched or out of scope, and why (4.1, 4.2). The decision must come from the user; for laws, suggest legal advice. Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "framework_id": {
+      "type": "string",
+      "enum": [
+       "eu_ai_act",
+       "colorado_adm",
+       "nist_ai_rmf",
+       "nist_genai",
+       "fs_ai_rmf",
+       "ca_pipeda",
+       "ca_qc_law25",
+       "ca_on_hiring",
+       "ca_mb_pricing",
+       "ca_on_edsta",
+       "ca_mb_public_ai",
+       "ca_ab_popa",
+       "ca_fed_adm",
+       "ca_on_directive",
+       "ca_qc_public_ai",
+       "ca_osfi_e23",
+       "ca_qc_amf",
+       "ca_csa_11_348",
+       "ca_genai_code",
+       "ca_privacy_genai",
+       "ca_on_principles",
+       "ca_on_hria",
+       "ca_dgsi_101",
+       "iso_23894",
+       "iso_24028",
+       "iso_24029",
+       "iso_27090",
+       "en_18286",
+       "eu_content_code",
+       "oecd_ai",
+       "unesco_ethics",
+       "g7_code",
+       "owasp_llm",
+       "uk_principles",
+       "uk_ico",
+       "sg_model",
+       "sg_agentic",
+       "sg_ai_verify",
+       "sg_feat",
+       "au_guidance",
+       "jp_genai_code"
+      ]
+     },
+     "decision": {
+      "type": "string",
+      "enum": [
+       "in_scope",
+       "watching",
+       "out_of_scope"
+      ]
+     },
+     "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "decided_by": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "review_date": {
+      "description": "When to look at it again",
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "framework_id",
+     "decision",
+     "reason",
+     "decided_by"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "get_framework_coverage",
+   "description": "Show how far the ISO 42001 gap assessment already covers another framework, what is still open, and the extra work ISO 42001 does not include. Without framework_id: a summary for every framework in scope.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "framework_id": {
+      "type": "string",
+      "enum": [
+       "eu_ai_act",
+       "colorado_adm",
+       "nist_ai_rmf",
+       "nist_genai",
+       "fs_ai_rmf",
+       "ca_pipeda",
+       "ca_qc_law25",
+       "ca_on_hiring",
+       "ca_mb_pricing",
+       "ca_on_edsta",
+       "ca_mb_public_ai",
+       "ca_ab_popa",
+       "ca_fed_adm",
+       "ca_on_directive",
+       "ca_qc_public_ai",
+       "ca_osfi_e23",
+       "ca_qc_amf",
+       "ca_csa_11_348",
+       "ca_genai_code",
+       "ca_privacy_genai",
+       "ca_on_principles",
+       "ca_on_hria",
+       "ca_dgsi_101",
+       "iso_23894",
+       "iso_24028",
+       "iso_24029",
+       "iso_27090",
+       "en_18286",
+       "eu_content_code",
+       "oecd_ai",
+       "unesco_ethics",
+       "g7_code",
+       "owasp_llm",
+       "uk_principles",
+       "uk_ico",
+       "sg_model",
+       "sg_agentic",
+       "sg_ai_verify",
+       "sg_feat",
+       "au_guidance",
+       "jp_genai_code"
+      ]
+     },
+     "assessment_id": {
+      "description": "Default: latest",
+      "type": "string",
+      "pattern": "^GAP-\\d{3,}$"
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "register_ai_system",
+   "description": "Add an AI system to the inventory (A.4.2). Include third-party AI tools the organization uses, not only systems it builds. Ask the user rather than guessing facts.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+     },
+     "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "intended_use": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "foreseeable_misuse": {
+      "description": "Reasonably foreseeable misuse",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "org_roles": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "provider",
+        "developer",
+        "user",
+        "partner"
+       ]
+      },
+      "description": "The organization's role for this system"
+     },
+     "lifecycle_stage": {
+      "type": "string",
+      "enum": [
+       "inception",
+       "design_development",
+       "verification_validation",
+       "deployment",
+       "operation",
+       "retired"
+      ]
+     },
+     "owner": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "supplier": {
+      "description": "Vendor or model provider",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "model_type": {
+      "description": "e.g. 'third-party LLM via API', 'gradient boosted trees'",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+     },
+     "automation_level": {
+      "type": "string",
+      "enum": [
+       "assists_human",
+       "recommends",
+       "decides_with_human_override",
+       "fully_automated"
+      ]
+     },
+     "human_oversight": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+     },
+     "uses_personal_data": {
+      "type": "boolean"
+     },
+     "affected_parties": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+     },
+     "jurisdictions": {
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 80
+      }
+     },
+     "eu_ai_act_class": {
+      "type": "string",
+      "enum": [
+       "undetermined",
+       "out_of_scope",
+       "minimal_risk",
+       "transparency_obligations",
+       "high_risk_annex_iii",
+       "high_risk_annex_i",
+       "prohibited"
+      ],
+      "description": "The user's own classification. Use 'undetermined' unless they have decided; this tool gives no legal advice."
+     }
+    },
+    "required": [
+     "name",
+     "description",
+     "intended_use",
+     "org_roles",
+     "lifecycle_stage",
+     "owner",
+     "automation_level",
+     "uses_personal_data",
+     "jurisdictions",
+     "eu_ai_act_class"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "update_ai_system",
+   "description": "Update an AI system. Set significant_change when a material change to purpose, data, model, autonomy or users is proposed or made: this flags its impact assessment and risks for reassessment (8.2, 8.4). Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "system_id": {
+      "type": "string",
+      "pattern": "^SYS-\\d{3,}$"
+     },
+     "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "intended_use": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "foreseeable_misuse": {
+      "description": "Reasonably foreseeable misuse",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "org_roles": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "provider",
+        "developer",
+        "user",
+        "partner"
+       ]
+      },
+      "description": "The organization's role for this system"
+     },
+     "lifecycle_stage": {
+      "type": "string",
+      "enum": [
+       "inception",
+       "design_development",
+       "verification_validation",
+       "deployment",
+       "operation",
+       "retired"
+      ]
+     },
+     "owner": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "supplier": {
+      "description": "Vendor or model provider",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "model_type": {
+      "description": "e.g. 'third-party LLM via API', 'gradient boosted trees'",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+     },
+     "automation_level": {
+      "type": "string",
+      "enum": [
+       "assists_human",
+       "recommends",
+       "decides_with_human_override",
+       "fully_automated"
+      ]
+     },
+     "human_oversight": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+     },
+     "uses_personal_data": {
+      "type": "boolean"
+     },
+     "affected_parties": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+     },
+     "jurisdictions": {
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 80
+      }
+     },
+     "eu_ai_act_class": {
+      "type": "string",
+      "enum": [
+       "undetermined",
+       "out_of_scope",
+       "minimal_risk",
+       "transparency_obligations",
+       "high_risk_annex_iii",
+       "high_risk_annex_i",
+       "prohibited"
+      ],
+      "description": "The user's own classification. Use 'undetermined' unless they have decided; this tool gives no legal advice."
+     },
+     "significant_change": {
+      "description": "Describe the significant change",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "system_id"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_ai_systems",
+   "description": "List the AI system inventory with impact assessment state. Pass system_id for one system's full dossier: resources, assessments, risks and incidents.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "system_id": {
+      "type": "string",
+      "pattern": "^SYS-\\d{3,}$"
+     },
+     "lifecycle_stage": {
+      "type": "string",
+      "enum": [
+       "inception",
+       "design_development",
+       "verification_validation",
+       "deployment",
+       "operation",
+       "retired"
+      ]
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "add_ai_resource",
+   "description": "Document a resource an AI system depends on: data (A.4.3), tooling including models (A.4.4), computing (A.4.5) or human (A.4.6).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "system_id": {
+      "type": "string",
+      "pattern": "^SYS-\\d{3,}$"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "data",
+       "tooling",
+       "computing",
+       "human"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "origin": {
+      "description": "Source or provider; provenance for data",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     },
+     "owner": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "licence_or_legal_basis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     },
+     "contains_personal_data": {
+      "type": "boolean"
+     },
+     "quality_notes": {
+      "description": "Quality, representativeness, known bias",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+     },
+     "retention": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+     }
+    },
+    "required": [
+     "system_id",
+     "type",
+     "name",
+     "description"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "create_impact_assessment",
+   "description": "Start an AI system impact assessment (6.1.4, 8.4, A.5): consequences for people and society, not business risk. Then record entries with add_impacts and approve it.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "system_id": {
+      "type": "string",
+      "pattern": "^SYS-\\d{3,}$"
+     },
+     "assessor": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "trigger": {
+      "type": "string",
+      "enum": [
+       "new_system",
+       "planned_review",
+       "significant_change",
+       "incident",
+       "other"
+      ]
+     },
+     "context": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000,
+      "description": "Technical and societal context of deployment, and applicable jurisdictions"
+     }
+    },
+    "required": [
+     "system_id",
+     "assessor",
+     "trigger",
+     "context"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "add_impacts",
+   "description": "Add impact entries to a draft assessment. Cover individuals, groups and society, both intended use and foreseeable misuse. If none is found for a stakeholder, record effect 'none_identified' with the reasoning.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "assessment_id": {
+      "type": "string",
+      "pattern": "^IA-\\d{3,}$"
+     },
+     "impacts": {
+      "minItems": 1,
+      "maxItems": 40,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "stakeholder": {
+         "type": "string",
+         "enum": [
+          "individuals",
+          "groups",
+          "society"
+         ]
+        },
+        "affected_party": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 200,
+         "description": "e.g. 'job applicants over 50'"
+        },
+        "dimension": {
+         "type": "string",
+         "enum": [
+          "fairness",
+          "privacy",
+          "safety_and_health",
+          "human_rights",
+          "financial",
+          "accessibility",
+          "autonomy",
+          "accountability",
+          "transparency",
+          "security",
+          "environment",
+          "economy",
+          "democracy_and_public_debate",
+          "culture_and_values",
+          "other"
+         ]
+        },
+        "scenario": {
+         "type": "string",
+         "enum": [
+          "intended_use",
+          "foreseeable_misuse",
+          "failure"
+         ]
+        },
+        "effect": {
+         "type": "string",
+         "enum": [
+          "adverse",
+          "beneficial",
+          "none_identified"
+         ]
+        },
+        "description": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 2000
+        },
+        "likelihood": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 5
+        },
+        "severity": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 5
+        },
+        "mitigation": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 2000
+        }
+       },
+       "required": [
+        "stakeholder",
+        "affected_party",
+        "dimension",
+        "scenario",
+        "effect",
+        "description"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "assessment_id",
+     "impacts"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_impact_assessments",
+   "description": "List impact assessments, or pass assessment_id for one with all its impact entries.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "assessment_id": {
+      "type": "string",
+      "pattern": "^IA-\\d{3,}$"
+     },
+     "system_id": {
+      "type": "string",
+      "pattern": "^SYS-\\d{3,}$"
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "approve_impact_assessment",
+   "description": "Approve and lock a complete impact assessment. The approver must be a different person from the assessor. Supersedes the system's earlier approved assessment. Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "assessment_id": {
+      "type": "string",
+      "pattern": "^IA-\\d{3,}$"
+     },
+     "approved_by": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "conclusion": {
+      "type": "string",
+      "enum": [
+       "proceed",
+       "proceed_with_conditions",
+       "do_not_proceed"
+      ]
+     },
+     "conditions": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "next_review_date": {
+      "description": "Default: 12 months from today",
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "assessment_id",
+     "approved_by",
+     "conclusion"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "set_risk_criteria",
+   "description": "Set the AI risk criteria (6.1.1): score bands, acceptance threshold and scale wording. Score is likelihood × the highest severity for organization, individuals or society (1 to 25). Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "low_max": {
+      "default": 4,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 24
+     },
+     "medium_max": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 24
+     },
+     "high_max": {
+      "default": 16,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 24
+     },
+     "acceptance_threshold": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 25,
+      "description": "Highest score that can be accepted without an exception"
+     },
+     "likelihood_scale": {
+      "default": [
+       "Rare",
+       "Unlikely",
+       "Possible",
+       "Likely",
+       "Almost certain"
+      ],
+      "minItems": 5,
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300
+      }
+     },
+     "severity_scale": {
+      "default": [
+       "Negligible",
+       "Minor",
+       "Moderate",
+       "Major",
+       "Severe or irreversible"
+      ],
+      "minItems": 5,
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300
+      }
+     },
+     "approved_by": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "acceptance_threshold",
+     "approved_by"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "create_risk",
+   "description": "Add an AI risk (6.1.2, 8.2). Rate severity separately for the organization, individuals and society. Link the impact entry it came from where possible.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "system_id": {
+      "description": "Omit only for organization-wide risks",
+      "type": "string",
+      "pattern": "^SYS-\\d{3,}$"
+     },
+     "impact_id": {
+      "type": "string",
+      "pattern": "^IMP-\\d{3,}$"
+     },
+     "risk_source": {
+      "type": "string",
+      "enum": [
+       "C.3.1",
+       "C.3.2",
+       "C.3.3",
+       "C.3.4",
+       "C.3.5",
+       "C.3.6",
+       "C.3.7"
+      ],
+      "description": "Annex C.3 risk source"
+     },
+     "affected_objectives": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "C.2.1",
+        "C.2.2",
+        "C.2.3",
+        "C.2.4",
+        "C.2.5",
+        "C.2.6",
+        "C.2.7",
+        "C.2.8",
+        "C.2.9",
+        "C.2.10",
+        "C.2.11"
+       ]
+      },
+      "description": "Annex C.2 objectives, e.g. C.2.5 fairness"
+     },
+     "likelihood": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+     },
+     "severity_organization": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+     },
+     "severity_individuals": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+     },
+     "severity_society": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+     },
+     "owner": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     }
+    },
+    "required": [
+     "title",
+     "description",
+     "risk_source",
+     "affected_objectives",
+     "likelihood",
+     "severity_organization",
+     "severity_individuals",
+     "severity_society",
+     "owner"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "update_risk",
+   "description": "Reassess, set residual scores, close or reopen a risk. Changed scores cancel any earlier acceptance. Residual scores need an implemented treatment verified as effective. Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "risk_id": {
+      "type": "string",
+      "pattern": "^RISK-\\d{3,}$"
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "owner": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "likelihood": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+     },
+     "severity_organization": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+     },
+     "severity_individuals": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+     },
+     "severity_society": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+     },
+     "residual_likelihood": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+     },
+     "residual_severity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+     },
+     "reassessed": {
+      "default": false,
+      "description": "True if the risk was reviewed, even when scores stay the same",
+      "type": "boolean"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "open",
+       "closed"
+      ]
+     },
+     "closure_reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "risk_id"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_risks",
+   "description": "List the AI risk register, highest current score first. Pass risk_id for one risk with its treatments.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "risk_id": {
+      "type": "string",
+      "pattern": "^RISK-\\d{3,}$"
+     },
+     "system_id": {
+      "type": "string",
+      "pattern": "^SYS-\\d{3,}$"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "open",
+       "accepted",
+       "closed"
+      ]
+     },
+     "above_threshold_only": {
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "add_risk_treatment",
+   "description": "Plan a treatment for a risk (6.1.3). 'mitigate' must name the Annex A or custom controls it relies on; those links justify the Statement of Applicability.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "risk_id": {
+      "type": "string",
+      "pattern": "^RISK-\\d{3,}$"
+     },
+     "option": {
+      "type": "string",
+      "enum": [
+       "mitigate",
+       "avoid",
+       "share",
+       "retain"
+      ]
+     },
+     "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "controls": {
+      "default": [],
+      "maxItems": 40,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "maxLength": 20
+      }
+     },
+     "owner": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "due_date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     }
+    },
+    "required": [
+     "risk_id",
+     "option",
+     "description",
+     "owner",
+     "due_date"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "update_risk_treatment",
+   "description": "Update treatment progress and record whether it proved effective (8.3). Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "treatment_id": {
+      "type": "string",
+      "pattern": "^TRT-\\d{3,}$"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "planned",
+       "in_progress",
+       "implemented",
+       "cancelled"
+      ]
+     },
+     "due_date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     },
+     "owner": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "effectiveness": {
+      "type": "string",
+      "enum": [
+       "effective",
+       "ineffective"
+      ]
+     },
+     "effectiveness_notes": {
+      "description": "How effectiveness was checked",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "treatment_id"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "accept_risk",
+   "description": "Record designated management's acceptance of a risk at its current score (6.1.3). Above the threshold it needs exception_justification. Never invent the accepting person. Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "risk_id": {
+      "type": "string",
+      "pattern": "^RISK-\\d{3,}$"
+     },
+     "accepted_by": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Designated manager accepting the risk"
+     },
+     "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "exception_justification": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "risk_id",
+     "accepted_by",
+     "rationale"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_risk_acceptances",
+   "description": "History of who accepted which risk, at what score and threshold, including acceptances that later ended and why. Use for audit questions about risk sign-off.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "risk_id": {
+      "type": "string",
+      "pattern": "^RISK-\\d{3,}$"
+     },
+     "state": {
+      "default": "all",
+      "type": "string",
+      "enum": [
+       "all",
+       "active",
+       "ended"
+      ]
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "create_gap_assessment",
+   "description": "Start a gap assessment covering all 32 sub-clauses and 38 Annex A controls. Everything starts as not_assessed.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "assessor": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     }
+    },
+    "required": [
+     "name",
+     "assessor"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "update_gap_assessment",
+   "description": "Record status for one or more requirements. Base it on what the user tells you; do not infer 'implemented'. Notes are required for partial and not_applicable. Clauses 4 to 10 cannot be not_applicable.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "assessment_id": {
+      "type": "string",
+      "pattern": "^GAP-\\d{3,}$"
+     },
+     "items": {
+      "minItems": 1,
+      "maxItems": 70,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "requirement_id": {
+         "type": "string",
+         "maxLength": 20
+        },
+        "status": {
+         "type": "string",
+         "enum": [
+          "not_assessed",
+          "not_implemented",
+          "partial",
+          "implemented",
+          "not_applicable"
+         ]
+        },
+        "notes": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 2000
+        }
+       },
+       "required": [
+        "requirement_id",
+        "status"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "assessment_id",
+     "items"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_gap_assessments",
+   "description": "List gap assessments with scores. Pass assessment_id for every requirement's status.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "assessment_id": {
+      "type": "string",
+      "pattern": "^GAP-\\d{3,}$"
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "generate_roadmap",
+   "description": "Turn a gap assessment into a phased remediation roadmap. Within each phase, controls linked to the highest open risks come first.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "assessment_id": {
+      "type": "string",
+      "pattern": "^GAP-\\d{3,}$"
+     },
+     "weeks": {
+      "default": 26,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 104
+     },
+     "start_date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     }
+    },
+    "required": [
+     "assessment_id"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "add_custom_control",
+   "description": "Add an organization-specific control beyond Annex A (6.1.3 d).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "control_id": {
+      "type": "string",
+      "pattern": "^ORG-[A-Z0-9][A-Z0-9.-]{0,14}$"
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     }
+    },
+    "required": [
+     "control_id",
+     "title",
+     "description"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "generate_soa",
+   "description": "Generate a new Statement of Applicability version for all 38 controls plus custom ones. Pre-fills only what your records support: controls used by risk treatments, or marked not_applicable in the gap assessment. The rest is left undecided for the user.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "assessment_id": {
+      "type": "string",
+      "pattern": "^GAP-\\d{3,}$",
+      "description": "Gap assessment supplying implementation status"
+     }
+    },
+    "required": [
+     "assessment_id"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "update_soa_entries",
+   "description": "Decide applicability for one or more controls in a draft SoA. Every inclusion and exclusion needs a justification in the user's own terms. Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "soa_id": {
+      "type": "string",
+      "pattern": "^SOA-\\d{3,}$"
+     },
+     "entries": {
+      "minItems": 1,
+      "maxItems": 80,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "control_id": {
+         "type": "string",
+         "maxLength": 20
+        },
+        "applicable": {
+         "type": "boolean"
+        },
+        "justification": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 2000
+        },
+        "implementation_status": {
+         "type": "string",
+         "enum": [
+          "not_assessed",
+          "not_implemented",
+          "partial",
+          "implemented"
+         ]
+        },
+        "responsible": {
+         "type": "string",
+         "minLength": 2,
+         "maxLength": 120,
+         "description": "Person's name, optionally with job title"
+        }
+       },
+       "required": [
+        "control_id",
+        "applicable",
+        "justification"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "soa_id",
+     "entries"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "get_soa",
+   "description": "Read a Statement of Applicability (latest by default).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "soa_id": {
+      "type": "string",
+      "pattern": "^SOA-\\d{3,}$"
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "approve_soa",
+   "description": "Approve and lock the SoA. Fails while any control is undecided. Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "soa_id": {
+      "type": "string",
+      "pattern": "^SOA-\\d{3,}$"
+     },
+     "approved_by": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "soa_id",
+     "approved_by"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "register_evidence",
+   "description": "Register an evidence item and the clauses or controls it supports. Stores a pointer (URL, path or ticket), not the file, and does not check that the location exists.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "location": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+     },
+     "requirement_ids": {
+      "minItems": 1,
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "maxLength": 20
+      }
+     },
+     "system_id": {
+      "type": "string",
+      "pattern": "^SYS-\\d{3,}$"
+     },
+     "collected_by": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "collected_on": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     },
+     "valid_until": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     }
+    },
+    "required": [
+     "title",
+     "location",
+     "requirement_ids",
+     "collected_by",
+     "collected_on"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "verify_evidence",
+   "description": "Record a person's check of an evidence item. The reviewer must differ from the collector. Never verify evidence on your own judgement. Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "evidence_id": {
+      "type": "string",
+      "pattern": "^EVD-\\d{3,}$"
+     },
+     "verified_by": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "result": {
+      "type": "string",
+      "enum": [
+       "accepted",
+       "rejected"
+      ]
+     },
+     "notes": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "What was checked"
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "evidence_id",
+     "verified_by",
+     "result",
+     "notes"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_evidence",
+   "description": "List evidence, optionally by requirement or system. gaps_only lists requirements that apply but have no accepted, unexpired evidence.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "requirement_id": {
+      "type": "string",
+      "maxLength": 20
+     },
+     "system_id": {
+      "type": "string",
+      "pattern": "^SYS-\\d{3,}$"
+     },
+     "gaps_only": {
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "create_objective",
+   "description": "Add a measurable AI objective (6.2), or one for responsible development (A.6.1.2) or use (A.9.3), with its plan.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "organizational",
+       "responsible_development",
+       "responsible_use"
+      ]
+     },
+     "annex_c_ref": {
+      "type": "string",
+      "enum": [
+       "C.2.1",
+       "C.2.2",
+       "C.2.3",
+       "C.2.4",
+       "C.2.5",
+       "C.2.6",
+       "C.2.7",
+       "C.2.8",
+       "C.2.9",
+       "C.2.10",
+       "C.2.11"
+      ]
+     },
+     "system_id": {
+      "type": "string",
+      "pattern": "^SYS-\\d{3,}$"
+     },
+     "measure": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     },
+     "target": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+     },
+     "current_value": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+     },
+     "actions": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "What will be done"
+     },
+     "resources": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+     },
+     "owner": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "due_date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     },
+     "evaluation_method": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+     }
+    },
+    "required": [
+     "title",
+     "kind",
+     "measure",
+     "target",
+     "actions",
+     "resources",
+     "owner",
+     "due_date",
+     "evaluation_method"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "update_objective",
+   "description": "Record progress on an AI objective or change its plan. Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "objective_id": {
+      "type": "string",
+      "pattern": "^OBJ-\\d{3,}$"
+     },
+     "current_value": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+     },
+     "target": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+     },
+     "actions": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "owner": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "due_date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "active",
+       "achieved",
+       "missed",
+       "cancelled"
+      ]
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "objective_id"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_objectives",
+   "description": "List AI objectives and flag overdue ones.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "log_incident",
+   "description": "Log an AI incident, an internal concern (A.3.3) or an external report of adverse impact (A.8.3). For concerns, leave out the reporter's identity unless they agreed to be named.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "incident",
+       "concern",
+       "external_report"
+      ]
+     },
+     "system_id": {
+      "type": "string",
+      "pattern": "^SYS-\\d{3,}$"
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+     },
+     "severity": {
+      "type": "string",
+      "enum": [
+       "low",
+       "medium",
+       "high",
+       "critical"
+      ]
+     },
+     "occurred_on": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     },
+     "reported_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+     }
+    },
+    "required": [
+     "kind",
+     "title",
+     "description",
+     "severity"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "update_incident",
+   "description": "Progress or close an incident or concern. Closing needs a root cause, a resolution, a communication decision and a determined regulator-reporting status. Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "incident_id": {
+      "type": "string",
+      "pattern": "^INC-\\d{3,}$"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "open",
+       "investigating",
+       "resolved",
+       "closed"
+      ]
+     },
+     "severity": {
+      "type": "string",
+      "enum": [
+       "low",
+       "medium",
+       "high",
+       "critical"
+      ]
+     },
+     "root_cause": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "resolution": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "communication_decision": {
+      "description": "Who was or was not informed, when and why (A.8.4)",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "regulator_reporting": {
+      "type": "string",
+      "enum": [
+       "undetermined",
+       "not_required",
+       "required_pending",
+       "reported"
+      ]
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "incident_id"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_incidents",
+   "description": "List incidents, concerns and external reports.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "system_id": {
+      "type": "string",
+      "pattern": "^SYS-\\d{3,}$"
+     },
+     "open_only": {
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "create_audit",
+   "description": "Plan an internal audit (9.2).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "requirement_ids": {
+      "minItems": 1,
+      "maxItems": 80,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "maxLength": 20
+      },
+      "description": "Clauses and controls to be audited"
+     },
+     "lead_auditor": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "independence_statement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "Why the auditor is objective for this scope"
+     },
+     "planned_date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     }
+    },
+    "required": [
+     "title",
+     "scope",
+     "requirement_ids",
+     "lead_auditor",
+     "independence_statement",
+     "planned_date"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "complete_audit",
+   "description": "Complete an audit with the auditor's conclusion. Locks it to new findings. Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "audit_id": {
+      "type": "string",
+      "pattern": "^AUD-\\d{3,}$"
+     },
+     "conclusion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+     },
+     "completed_on": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "audit_id",
+     "conclusion",
+     "completed_on"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_audits",
+   "description": "List audits. Pass audit_id for one with its findings and corrective actions.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "audit_id": {
+      "type": "string",
+      "pattern": "^AUD-\\d{3,}$"
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "record_finding",
+   "description": "Record a nonconformity, observation or improvement opportunity from an audit, incident, management review or monitoring (10.1, 10.2).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "source": {
+      "type": "string",
+      "enum": [
+       "audit",
+       "incident",
+       "management_review",
+       "monitoring",
+       "other"
+      ]
+     },
+     "audit_id": {
+      "type": "string",
+      "pattern": "^AUD-\\d{3,}$"
+     },
+     "incident_id": {
+      "type": "string",
+      "pattern": "^INC-\\d{3,}$"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "major_nonconformity",
+       "minor_nonconformity",
+       "observation",
+       "improvement_opportunity"
+      ]
+     },
+     "requirement_id": {
+      "type": "string",
+      "maxLength": 20
+     },
+     "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "objective_evidence": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "What was seen, sampled or stated"
+     }
+    },
+    "required": [
+     "source",
+     "type",
+     "requirement_id",
+     "description",
+     "objective_evidence"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "create_corrective_action",
+   "description": "Raise a corrective or improvement action for a finding, with its root cause.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "finding_id": {
+      "type": "string",
+      "pattern": "^FND-\\d{3,}$"
+     },
+     "root_cause": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "correction": {
+      "description": "Immediate fix, if any",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "action": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "Action that addresses the cause"
+     },
+     "owner": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "due_date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     }
+    },
+    "required": [
+     "finding_id",
+     "root_cause",
+     "action",
+     "owner",
+     "due_date"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "update_corrective_action",
+   "description": "Progress or close a corrective action. Closing needs an effectiveness result checked by someone other than the owner. Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action_id": {
+      "type": "string",
+      "pattern": "^CAR-\\d{3,}$"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "open",
+       "implemented",
+       "closed"
+      ]
+     },
+     "due_date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     },
+     "owner": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "effectiveness_result": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "verified_by": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "action_id"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_findings",
+   "description": "List findings from all sources with their corrective actions.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "open_only": {
+      "default": false,
+      "description": "Only findings without a closed action",
+      "type": "boolean"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "major_nonconformity",
+       "minor_nonconformity",
+       "observation",
+       "improvement_opportunity"
+      ]
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "get_review_pack",
+   "description": "Compile current AIMS data for the seven management review inputs (9.3.2). Facts only; the discussion and decisions belong to top management.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "create_management_review",
+   "description": "Schedule a management review (9.3).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "review_date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     },
+     "chair": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Must be top management"
+     },
+     "attendees": {
+      "minItems": 1,
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 2,
+       "maxLength": 120,
+       "description": "Person's name, optionally with job title"
+      }
+     }
+    },
+    "required": [
+     "title",
+     "review_date",
+     "chair",
+     "attendees"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "record_review_items",
+   "description": "Record inputs discussed and decisions made. Decisions must come from the user, never from the assistant.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "review_id": {
+      "type": "string",
+      "pattern": "^MR-\\d{3,}$"
+     },
+     "items": {
+      "minItems": 1,
+      "maxItems": 40,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "category": {
+         "type": "string",
+         "enum": [
+          "previous_actions",
+          "context_changes",
+          "interested_party_changes",
+          "nonconformities",
+          "monitoring_results",
+          "audit_results",
+          "improvement_opportunities",
+          "improvement_decision",
+          "aims_change_decision"
+         ]
+        },
+        "content": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 4000
+        },
+        "action_owner": {
+         "type": "string",
+         "minLength": 2,
+         "maxLength": 120,
+         "description": "Person's name, optionally with job title"
+        },
+        "action_due": {
+         "type": "string",
+         "format": "date",
+         "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        }
+       },
+       "required": [
+        "category",
+        "content"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "review_id",
+     "items"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "complete_management_review",
+   "description": "Complete and lock a management review. Requires all seven inputs and both decision categories. Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "review_id": {
+      "type": "string",
+      "pattern": "^MR-\\d{3,}$"
+     },
+     "completed_on": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "review_id",
+     "completed_on"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_management_reviews",
+   "description": "List management reviews. Pass review_id for one with its minutes.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "review_id": {
+      "type": "string",
+      "pattern": "^MR-\\d{3,}$"
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "query_audit_log",
+   "description": "Search the server's own log of tool calls: who, what, outcome and how it was approved.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "tool": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+     },
+     "outcome": {
+      "type": "string",
+      "enum": [
+       "success",
+       "error",
+       "denied",
+       "proposed",
+       "declined"
+      ]
+     },
+     "since": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     },
+     "limit": {
+      "default": 50,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "verify_audit_log",
+   "description": "Check the audit log's hash chain for edited, inserted or missing entries.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_templates",
+   "description": "List the policy, procedure, record and evidence templates and the requirements each supports.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "generate_document",
+   "description": "Create a draft policy, procedure, record or evidence document from a template, filled with organization and AI system data. Facts the server does not know become [TO COMPLETE: …] markers: ask the user about them, do not make them up. Once an evidence document is approved, register it with register_evidence.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "template": {
+      "type": "string",
+      "enum": [
+       "acceptable_ai_use_policy",
+       "ai_data_governance_policy",
+       "ai_impact_assessment_procedure",
+       "ai_incident_and_concern_procedure",
+       "ai_life_cycle_procedure",
+       "ai_monitoring_and_logging_procedure",
+       "ai_policy",
+       "ai_risk_management_procedure",
+       "ai_supplier_and_customer_procedure",
+       "ai_system_card",
+       "dataset_record",
+       "deployment_release_checklist",
+       "evidence_monitoring_report",
+       "evidence_oversight_review",
+       "evidence_risk_treatment",
+       "evidence_supplier_review",
+       "evidence_training_record",
+       "evidence_validation_report",
+       "internal_audit_procedure",
+       "supplier_questionnaire"
+      ]
+     },
+     "owner": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "system_id": {
+      "description": "Required for per-system templates",
+      "type": "string",
+      "pattern": "^SYS-\\d{3,}$"
+     }
+    },
+    "required": [
+     "template",
+     "owner"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "update_document",
+   "description": "Replace a document's content, or fill markers with replacements. Editing an approved document archives that version and starts a new draft version. Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "pattern": "^DOC-\\d{3,}$"
+     },
+     "content": {
+      "description": "Full new Markdown content",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100000
+     },
+     "replacements": {
+      "description": "Exact text replacements; each must match once or more",
+      "maxItems": 60,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "find": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 2000
+        },
+        "replace": {
+         "type": "string",
+         "maxLength": 20000
+        }
+       },
+       "required": [
+        "find",
+        "replace"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "change_summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "document_id",
+     "change_summary"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "approve_document",
+   "description": "Approve a document. Fails while [TO COMPLETE] markers remain. Requires user approval.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "pattern": "^DOC-\\d{3,}$"
+     },
+     "approved_by": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120,
+      "description": "Person's name, optionally with job title"
+     },
+     "next_review_date": {
+      "description": "Default: 12 months from today",
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+     },
+     "proposal_id": {
+      "description": "Only after the user has seen and approved the preview: the proposal_id it returned.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+     }
+    },
+    "required": [
+     "document_id",
+     "approved_by"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "list_documents",
+   "description": "List documents with status and review dates. Pass document_id for the content and version history.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "document_id": {
+      "type": "string",
+      "pattern": "^DOC-\\d{3,}$"
+     }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
+   "name": "export_report",
+   "description": "Save an audit-ready file (Markdown, or CSV for tables) to the server's exports folder and return its path. Exported files are plain text, outside the encrypted database.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "report": {
+      "type": "string",
+      "enum": [
+       "soa",
+       "risk_register",
+       "ai_inventory",
+       "gap_assessment",
+       "impact_assessment",
+       "audit_report",
+       "management_review",
+       "framework_coverage",
+       "document"
+      ]
+     },
+     "record_id": {
+      "description": "Needed for all but ai_inventory and risk_register; soa defaults to the latest",
+      "type": "string",
+      "maxLength": 20
+     },
+     "format": {
+      "default": "md",
+      "type": "string",
+      "enum": [
+       "md",
+       "csv"
+      ]
+     }
+    },
+    "required": [
+     "report"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  }
+ ]
+}

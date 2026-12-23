@@ -1,0 +1,55 @@
+{
+  "name": "iso42001-mcp",
+  "version": "0.1.0",
+  "description": "Local, encrypted MCP server for running an ISO/IEC 42001:2023 AI management system: AI inventory, impact assessments, risks, SoA, evidence, audits",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "bin": {
+    "iso42001-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "templates",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "iso42001",
+    "iso-42001",
+    "aims",
+    "ai-governance",
+    "compliance",
+    "statement-of-applicability",
+    "impact-assessment"
+  ],
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/catalog.test.ts test/security.test.ts test/stdio.test.ts test/workflow.test.ts",
+    "demo": "tsx scripts/demo.ts",
+    "prepack": "npm run build",
+    "site": "tsx scripts/site.ts",
+    "registry:setup": "node scripts/registry.mjs setup",
+    "registry:check": "node scripts/registry.mjs check",
+    "version": "node scripts/registry.mjs sync && git add server.json"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "better-sqlite3-multiple-ciphers": "12.9.0",
+    "mustache": "4.2.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "9.6.0",
+    "@types/mustache": "4.2.6",
+    "@types/node": "20.19.43",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}
