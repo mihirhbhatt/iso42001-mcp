@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.YOUR-GITHUB-USERNAME/iso42001-mcp",
+  "name": "io.github.mihirhbhatt/iso42001-mcp",
   "title": "ISO/IEC 42001 AI Management System",
   "description": "Local, encrypted ISO/IEC 42001 workspace: AI inventory, impact assessments, risks, SoA and audits.",
   "repository": {
-    "url": "https://github.com/YOUR-GITHUB-USERNAME/iso42001-mcp",
+    "url": "https://github.com/mihirhbhatt/iso42001-mcp",
     "source": "github"
   },
   "version": "0.1.0",
@@ -15,7 +15,9 @@
       "identifier": "iso42001-mcp",
       "version": "0.1.0",
       "runtimeHint": "npx",
-      "transport": { "type": "stdio" },
+      "transport": {
+        "type": "stdio"
+      },
       "environmentVariables": [
         {
           "name": "ISO42001_API_KEY",

@@ -51,5 +51,10 @@
     "@types/node": "20.19.43",
     "tsx": "4.23.16",
     "typescript": "5.9.3"
+  },
+  "mcpName": "io.github.mihirhbhatt/iso42001-mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mihirhbhatt/iso42001-mcp.git"
   }
 }
